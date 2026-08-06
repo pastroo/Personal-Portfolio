@@ -23,22 +23,38 @@
 
     <main class="page-container">
         <div class="content reveal">
-            <h2>UniTO Exercises</h2>
-            <p>Page is still on maintenance. Sorry about that.</p>
-            <div class="grid-container">
-                <div class="card">
-                    <h3>...</h3>
-                    <p>...</p>
-                    <a href="#" class="btn">Still working on that.</a>
-                </div>
-                <div class="card">
-                    <h3>...</h3>
-                    <p>...</p>
-                    <a href="#" class="btn">Still working on that.</a>
-                </div>
+            <h2 style="margin-bottom: 0.5rem;">UniTO Exercises</h2>
+            <p>Pick the year, then the subject, then the exercise: the code opens in a terminal.</p>
+
+            <div class="unito-selector">
+                <label for="year-select" class="setup-label blue-label">YEAR</label>
+                <select id="year-select" class="theme-select">
+                    <option value="">Choose a year...</option>
+                </select>
             </div>
+
+            <div id="unito-breadcrumb" class="unito-breadcrumb" role="navigation" aria-label="Breadcrumb" hidden></div>
+
+            <div id="subjects-grid" class="grid-container" hidden></div>
+            <div id="exercises-grid" class="grid-container" hidden></div>
         </div>
     </main>
+
+    <!-- Interactive terminal used to display an exercise's code -->
+    <div id="terminal-overlay" class="terminal-overlay" hidden>
+        <div class="terminal-window">
+            <div class="terminal-titlebar">
+                <div class="terminal-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="terminal-filename" id="terminal-filename">exercise.c</div>
+                <button class="terminal-close" id="terminal-close" aria-label="Close terminal">✕</button>
+            </div>
+            <pre class="terminal-body"><code id="terminal-code"></code></pre>
+        </div>
+    </div>
 
     <footer class="site-footer reveal">
         <div class="hud-data">
@@ -47,5 +63,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="unito-data.js"></script>
+    <script src="unito.js"></script>
 </body>
 </html>

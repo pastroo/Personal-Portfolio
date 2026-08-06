@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Scroll Animations
     const revealElements = document.querySelectorAll('.reveal');
-    
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -43,7 +43,19 @@ document.addEventListener('DOMContentLoaded', () => {
         rootMargin: "0px 0px -50px 0px"
     });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    // Elements already visible on load (e.g. the hero block) are shown
+    // immediately instead of being animated in. This avoids a rendering
+    // glitch where a bold heading gets caught mid fade/slide transition
+    // and briefly paints as a blurred bar instead of crisp text.
+    revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const alreadyVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        if (alreadyVisible) {
+            el.classList.add('active');
+        } else {
+            revealObserver.observe(el);
+        }
+    });
 
     // 3. Typewriter Effect Homepage
     const typewriterElement = document.getElementById('typewriter');
