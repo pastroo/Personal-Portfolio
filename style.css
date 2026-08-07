@@ -783,6 +783,19 @@ p { font-size: clamp(1.05rem, 1vw + 0.9rem, 1.25rem); color: #86868b; margin-bot
     user-select: none;
 }
 
+/* Syntax highlighting tokens (VS Code "Dark+" palette) */
+.tok-keyword { color: #569cd6; }
+.tok-type { color: #4ec9b0; }
+.tok-string { color: #ce9178; }
+.tok-comment { color: #6a9955; font-style: italic; }
+.tok-number { color: #b5cea8; }
+.tok-function { color: #dcdcaa; }
+.tok-constant { color: #569cd6; }
+.tok-preproc { color: #c586c0; }
+.tok-tag { color: #569cd6; }
+.tok-attr { color: #9cdcfe; }
+.tok-property { color: #9cdcfe; }
+
 @keyframes terminalLineIn {
     from { opacity: 0; transform: translateX(-4px); }
     to { opacity: 1; transform: translateX(0); }
