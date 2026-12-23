@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GHgKzflW/5Y1PfbHBP+XNpfkMXhOgBJgox6BBObiVm4='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>ClipPilot, a project by Riccardo Pastrone</title>
+<meta name="description" content="A long video goes in, vertical clips with captions come out. The video never leaves the Mac.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="../js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/en/clippilot.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/clippilot.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/clippilot.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/clippilot.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/clippilot.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/clippilot.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/clippilot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="ClipPilot, a project by Riccardo Pastrone">
+<meta property="og:description" content="A long video goes in, vertical clips with captions come out. The video never leaves the Mac.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/en/clippilot.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="preload" href="../font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/sito.css">
+<script src="../js/base.js" defer></script>
+<script src="../js/codice.js" defer></script>
+<script src="../js/clippilot.js" defer></script>
+<script>window.TESTI_CLIP={"Riproduci":"Play","Pausa":"Pause","Animazione: un video lunghissimo viene trascritto, tagliato nei momenti migliori e trasformato in clip verticali con i sottotitoli.":"Animation: a very long video is transcribed, cut at its best moments and turned into vertical clips with captions.","Ho registrato un video lungo un’ora. Riguardarlo tutto è una noia.":"I recorded an hour-long video. Watching it all again is a chore.","ClipPilot trascrive le parole e sceglie i momenti migliori.":"ClipPilot transcribes the words and picks the best moments.","L’inquadratura verticale segue il mio volto, senza tremare.":"The vertical frame follows my face without shaking.","Escono clip verticali, già con i sottotitoli.":"Out come vertical clips, captions included.","oggi vi racconto":"today I’ll show","la prima regola":"the first rule","e poi funziona":"and it works"}</script>
+<script src="../js/clip/motore.js" defer></script>
+<script src="../js/clip/clippilot.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Skip to content</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Projects</a><a href="studi.html">Studies</a><a href="chi-sono.html">About</a><a href="contatti.html">Contact</a><button type="button" popovertarget="lingue" aria-label="Language: English">English</button><button type="button" class="cambia" popovertarget="tema" aria-label="Theme" title="Theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="../clippilot.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../en/clippilot.html" hreflang="en" lang="en" aria-current=true>English</a></li><li><a href="../zh/clippilot.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../fr/clippilot.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/clippilot.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Theme"><li><button type="button" value="auto">Same as device</button></li><li><button type="button" value="light">Light</button></li><li><button type="button" value="dark">Dark</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>ClipPilot</h1><p>A long video goes in, vertical clips with captions come out. The video never leaves the Mac.</p></div><dl class="fatti"><div><dt>Built with</dt><dd>Swift, Vision, AVFoundation, SpeechAnalyzer</dd></div><div><dt>Runs on</dt><dd>Mac with Apple Silicon</dd></div><div><dt>Status</dt><dd>Still being tested</dd></div></dl></div>
+<figure class="clip" data-clip="clippilot"></figure>
+<div class="prova"><h2>Try it</h2>
+<div id="clip"><svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true"><path fill="#dfe3e8" d="M0 0H640V360H0Z"/><path fill="#c3c9d2" d="M0 290H640V360H0Z"/><path fill="#fff" d="M60 46H220V180H60Z"/><path fill="#b9d2ea" d="M68 54H136V172H68ZM144 54H212V172H144Z"/><path fill="#a9b0bb" d="M430 130H600V138H430ZM430 200H600V208H430Z"/><path fill="#1f45ff" d="M446 84H458V130H446Z"/><path fill="#5a6270" d="M462 78H476V130H462ZM550 160H562V200H550Z"/><path fill="#8d95a3" d="M480 90H490V130H480ZM532 156H546V200H532Z"/><g id="sog"><path fill="#22252b" d="M-78 360C-76 264-46 238 0 238S76 264 78 360Z"/><path fill="#cf9470" d="M-17 196H17V246C8 258-8 258-17 246Z"/><ellipse cy="164" rx="37" ry="47" fill="#e8b08b"/><path fill="#b9552b" d="M-40 164C-46 106-20 102 4 104C34 106 46 124 39 166C34 144 26 136 8 136C-14 136-30 140-40 164Z"/><path d="M-13 188Q0 196 13 188" fill="none" stroke="#7a3d2c" stroke-width="3.5" stroke-linecap="round"/><circle cx="-14" cy="163" r="3.6" fill="#2c1b15"/><circle cx="14" cy="163" r="3.6" fill="#2c1b15"/></g></svg><div id="crop"><b>the frame follows you</b></div></div><br><label for="sposta">Move the person</label><input id="sposta" type="range" min="12" max="88" value="60"></div>
+<section class="par"><h2>The problem</h2><div><p>An hour of video can yield many clips for TikTok, Reels and Shorts, but doing it by hand means rewatching everything, cutting, reframing vertically and writing captions.</p></div></section><section class="par"><h2>Picking the moments</h2><div><p>The app can ask Claude, OpenAI or a local model for help: they only receive the transcript. With no model it uses a score computed on the Mac. Try editing the text.</p><div class="quadro"><label for="testo">Transcript</label><textarea id="testo" rows="7"></textarea><br><br><ul class="esiti" id="esiti" aria-live="polite"></ul></div><p class=nota>It’s the same formula as the app: pace, questions, attention-grabbing words, a short opening. Here clips last 8 to 16 seconds and timings are estimated from the word count.</p></div></section><section class="par"><h2>How it works</h2><div><ol class="passi"><li><div><h3>Transcribe</h3><p>Every word gets its start and end time, on the device.</p></div></li><li><div><h3>Pick</h3><p>Cuts are aligned to word boundaries and clips never overlap.</p></div></li><li><div><h3>Follow the face</h3><p>It looks for the largest face four times a second and moves the frame.</p></div></li><li><div><h3>Export</h3><p>It produces a 1080 × 1920 video with the spoken word highlighted in the captions.</p></div></li></ol></div></section><section class="par"><h2>Choices</h2><div><p>Following the face literally makes the picture shake. First a median discards sudden jumps, then an exponential average softens the motion. The slider at the top uses the same principle.</p><figure><pre tabindex="0"><code>var out = med
+let a = 0.25
+for i in 1..&lt;out.count {
+    out[i] = out[i - 1] + a * (med[i] - out[i - 1])
+}</code></pre></figure></div></section><section class="par"><h2>What I got wrong</h2><div><div class="passi-liberi"><div><h3>The mistake</h3><p>On the first real video, 50 minutes long, the export stopped with “Operation Stopped”. Until then I had only tried a video made for testing.</p></div><div><h3>The cause</h3><p>The video was in AV1, a format my M2 Mac can’t decode. The audio was readable, so transcription ran to the end and the error only showed up last.</p></div><div><h3>The fix</h3><p>Now the app checks the video as soon as you open it. If the Mac can’t read it and ffmpeg is there, it makes an H.264 copy. Otherwise it tells you straight away what to do.</p></div><div><h3>What I took from it</h3><p>Data should be checked on the way in, before the long work starts. And a test video I made myself only contains the cases I already thought of.</p></div></div></div></section><section class="par"><h2>Limits</h2><div><ul class="elenco"><li>Face tracking has been tried on just one real video.</li><li>With several people it can jump from one to another.</li><li>A clip is a single continuous stretch: no editing of separate pieces.</li></ul></div></section>
+<a class="seguente" href="bravia-home.html"><div><p class="soft">Next project</p><h2>Bravia Home</h2></div><div class="cop" style="background:#000"><img src="../img/bravia-home.jpg" width="1200" height="675" alt="" loading="lazy"></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>Have a project or an internship in mind?</h2><p>Send me an email or a message on LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Résumé</a></li><li><a href="contatti.html">All contacts</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

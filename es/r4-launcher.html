@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-63bC15icMu+b/gyovjsWUABb/lLTkkQ9gM91NATtdwg=' 'sha256-NOA5pWk/UNyukhI3GJei/4nXYH5IbDP5w4q83SDri1w='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>R4 Launcher, un proyecto de Riccardo Pastrone</title>
+<meta name="description" content="Un menú para Nintendo DS. Lee los primeros bytes de cada archivo y averigua solo cómo arrancarlo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="../js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/es/r4-launcher.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/r4-launcher.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/r4-launcher.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/r4-launcher.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/r4-launcher.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/r4-launcher.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/r4-launcher.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="R4 Launcher, un proyecto de Riccardo Pastrone">
+<meta property="og:description" content="Un menú para Nintendo DS. Lee los primeros bytes de cada archivo y averigua solo cómo arrancarlo.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/es/r4-launcher.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="preload" href="../font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/sito.css">
+<script>const TESTI={}</script>
+<script src="../js/base.js" defer></script>
+<script src="../js/codice.js" defer></script>
+<script src="../js/r4.js" defer></script>
+<script>window.TESTI_CLIP={"Riproduci":"Reproducir","Pausa":"Pausa","Animazione: in treno, un gioco si blocca; il nuovo menu legge l’inizio del file, sceglie il metodo di avvio giusto e il gioco parte.":"Animación: en el tren, un juego se bloquea; el nuevo menú lee el comienzo del archivo, elige el método de arranque correcto y el juego se inicia.","Su Nintendo DS i programmi non partono tutti allo stesso modo. Se sbagli metodo, si bloccano.":"En Nintendo DS no todos los programas arrancan igual. Si te equivocas de método, se bloquean.","Il mio menu legge i primi 48 byte del file e capisce che cos’è.":"Mi menú lee los primeros 48 bytes del archivo y entiende qué es.","Poi sceglie da solo la strada giusta.":"Luego elige solo el camino correcto.","Io devo solo premere A.":"Yo solo tengo que pulsar A.","codice del gioco":"código del juego","tipo di console":"tipo de consola","dove comincia il programma":"dónde empieza el programa","Avvio diretto":"Inicio directo"}</script>
+<script src="../js/clip/motore.js" defer></script>
+<script src="../js/clip/r4-launcher.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Ir al contenido</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Proyectos</a><a href="studi.html">Estudios</a><a href="chi-sono.html">Sobre mí</a><a href="contatti.html">Contacto</a><button type="button" popovertarget="lingue" aria-label="Idioma: Español">Español</button><button type="button" class="cambia" popovertarget="tema" aria-label="Tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="../r4-launcher.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../en/r4-launcher.html" hreflang="en" lang="en">English</a></li><li><a href="../zh/r4-launcher.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../fr/r4-launcher.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/r4-launcher.html" hreflang="es" lang="es" aria-current=true>Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Tema"><li><button type="button" value="auto">Como el dispositivo</button></li><li><button type="button" value="light">Claro</button></li><li><button type="button" value="dark">Oscuro</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>R4 Launcher</h1><p>Un menú para Nintendo DS. Lee los primeros bytes de cada archivo y averigua solo cómo arrancarlo.</p></div><dl class="fatti"><div><dt>Tecnologías</dt><dd>C++, C, devkitARM, Bash</dd></div><div><dt>Dónde funciona</dt><dd>Nintendo DS y DS Lite, con cartucho R4 SDHC</dd></div><div><dt>Licencia</dt><dd>GPL-2.0, basado en hbmenu</dd></div></dl></div>
+<figure class="clip" data-clip="r4-launcher"></figure>
+<div class="prova"><h2>Pruébalo</h2>
+<div class="ds" id="ds"><div class="sch" id="dsalto"></div><div class="sch" id="dsbasso" role="status"></div><div class="riga"><button class="btn" type="button" data-t="su" aria-label="Arriba">↑</button><button class="btn" type="button" data-t="giu" aria-label="Abajo">↓</button><button class="btn" type="button" data-t="a">A</button><button class="btn alt" type="button" data-t="y" aria-pressed="false">Mantener Y</button></div></div>
+<p class=nota>Elige un archivo con las flechas y pulsa A. Con Y usas por una vez el otro método de arranque. Archivos inventados: no arranca ningún juego.</p></div>
+<section class="par"><h2>El problema</h2><div><p>En este cartucho no existe una única forma de arrancar los programas que sirva para todos: lo que funciona con uno se bloquea con otro. Normalmente te toca a ti recordar cuál usar.</p><p>Quería un solo menú: eliges, pulsas A y arranca.</p></div></section><section class="par"><h2>Cómo decide</h2><div><ol class="passi"><li><div><h3>Lee la cabecera</h3><p>Bastan 48 bytes: contienen el código del juego, el tipo de consola y la posición del programa principal.</p></div></li><li><div><h3>Reconoce los homebrew</h3><p>En los juegos comerciales el programa principal empieza a partir de 0x4000. Si está antes, es un programa casero y arranca directamente.</p></div></li><li><div><h3>Elige el método</h3><p>Para los demás usa Pico Loader, o nds-bootstrap para los códigos que sé que no funcionan con el primero.</p></div></li><li><div><h3>Sigue tus reglas</h3><p>Un archivo de texto en la tarjeta cambia la elección para un juego. Gana la regla más precisa.</p></div></li></ol><figure><pre tabindex="0"><code>static bool isHomebrew(const RomInfo &amp;r) {
+	if (r.arm9Offset &lt; 0x4000) return true;
+	if (memcmp(r.gameCode, "####", 4) == 0 || memcmp(r.gameCode, "PASS", 4) == 0) return true;
+	if (r.gameCode[0] == 0) return true;
+	return false;
+}</code></pre></figure></div></section><section class="par"><h2>Decisiones</h2><div><ul class="elenco"><li>El menú nunca borra, renombra ni modifica un juego, y no sobrescribe una partida guardada existente.</li><li>Antes de crear una partida guardada comprueba que quede al menos 1 MB libre en la tarjeta.</li><li>El script que prepara la tarjeta desde el Mac rechaza el disco del sistema y todo lo que supere 32 GB. Solo formatea si escribes el nombre del disco.</li></ul></div></section><section class="par"><h2>Qué he escrito yo</h2><div><p>El menú, el reconocimiento de los archivos, la elección del método, el paso a Pico Loader y los scripts para Mac. La parte que arranca los programas homebrew viene de <a href="https://github.com/devkitPro/nds-hb-menu">hbmenu</a>, mientras que <a href="https://github.com/LNH-team/pico-loader">Pico Loader</a> y nds-bootstrap son proyectos de otras personas que el menú utiliza.</p></div></section><section class="par"><h2>Límites</h2><div><ul class="elenco"><li>Las reglas predeterminadas sirven para un tipo de cartucho, el R4 SDHC.</li><li>Los juegos solo para DSi no pueden arrancar en una DS: el menú lo dice y se detiene.</li><li>Ni siquiera nds-bootstrap arranca todo en DS Lite, sobre todo los juegos más grandes.</li></ul></div></section>
+<a class="seguente" href="notchisland.html"><div><p class="soft">Siguiente proyecto</p><h2>NotchIsland</h2></div><div class="cop" style="background:#3f69e6"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#274bd6"/><stop offset="1" stop-color="#b8d0ff"/></linearGradient></defs><path fill="url(#sf)" d="M0 0H640V400H0Z"/><path fill="#fff" fill-opacity=".22" d="M0 0H640V30H0Z"/><path d="M120 0H520V176a34 34 0 0 1-34 34H154a34 34 0 0 1-34-34Z"/><rect x="150" y="54" width="112" height="112" rx="16" fill="#ff6a3d"/><circle cx="206" cy="110" r="34" fill="#ffd0a8"/><circle cx="206" cy="110" r="9" fill="#ff6a3d"/><path fill="#fff" d="M288 66h150v14H288z"/><path fill="#8b8b8b" d="M288 92h100v10H288z"/><path fill="#444" d="M288 126h200v5H288z"/><path fill="#fff" d="M288 126h84v5H288zM356 146l20 11-20 11zM322 146h5v22h-5zM332 146h5v22h-5z"/></svg></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>¿Tienes en mente un proyecto o unas prácticas?</h2><p>Escríbeme un correo o un mensaje en LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Currículum</a></li><li><a href="contatti.html">Todos los contactos</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

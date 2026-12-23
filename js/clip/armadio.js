@@ -1,0 +1,51 @@
+/* Armadio: due città, un solo maglione giusto. */
+Clip.scene.armadio = { durata: 14.4, etichetta: 'Animazione: il maglione giusto è nell’altra città; l’app lo trova, prepara la valigia con il meteo e si parte vestiti nel modo giusto.', parti: [
+  [0, 'Vivo tra Asti e Torino. E il maglione giusto è sempre nell’altra città.'],
+  [3.6, 'Armadio sa dove si trova ogni cosa.'],
+  [6.9, 'Guarda il meteo e prepara la valigia, lasciando fuori i capi da lavare.'],
+  [10.9, 'Così parto con quello che mi serve davvero.']],
+crea(svg) {
+  const { tra, fra, molla, mix, tappe, lim, metti, SIMB, capo } = Clip, o = Clip.penna(svg), { cam, forma, riq, cer, riga, testo, tr } = o, ROSSO = '#e5484d';
+  const cartello = (g, t, x, y) => { t = Clip.T(t); const w = Clip.largo(t) * 12 + 34; riq(g, '#fff', x - w / 2, y - 19, w, 38, 19); testo(g, t, x, y + 7, 20, '#14182a'); };
+  const mobile = (g, x, y, l, li, dentro) => { riq(g, l, x - 100, y, 200, 326, 8); riq(g, li, x - 88, y + 12, 176, 230, 4); riq(g, l, x - 88, y + 250, 176, 60, 4, { stroke: li, 'stroke-width': 4 }); riq(g, '#fff', x - 14, y + 276, 28, 7, 3.5); riga(g, '#dfe4f0', 6, `M${x - 86} ${y + 40}H${x + 86}`); forma(g, l, `M${x - 100} ${y + 8}L${x - 158} ${y + 28}V${y + 262}L${x - 100} ${y + 244}ZM${x + 100} ${y + 8}L${x + 158} ${y + 28}V${y + 262}L${x + 100} ${y + 244}Z`, { stroke: li, 'stroke-width': 3 }); return dentro.map(([tipo, c, dx]) => { const q = o.g(g); riga(q, '#dfe4f0', 3.5, 'M0-44V-34M-20-24L0-36 20-24'); capo(o, q, tipo, c); tr(q, x + dx, y + 84, .84); return q; }); };
+  /* Asti a sinistra, Torino a destra */
+  riq(cam, '#f9d9a3', -200, -200, 660, 672); riq(cam, '#d59f5f', -200, 470, 660, 300); riq(cam, '#aebfe0', 460, -200, 800, 672); riq(cam, '#7488b4', 460, 470, 800, 300); riq(cam, '#fff', 455, -200, 10, 1000);
+  const appesi = mobile(cam, 230, 144, '#a8623a', '#5f331c', [['giacca', '#2f8f6b', -50], ['maglione', ROSSO, 0], ['pantaloni', '#31457a', 50]]); mobile(cam, 640, 144, '#5a6a94', '#2c3658', [['maglietta', '#ffd45c', -40]]);
+  const g2 = o.g(cam); riga(g2, '#dfe4f0', 3.5, 'M640 188V198M620 208L640 196 660 208M684 188V198M664 208L684 196 704 208'); const v = Clip.vetrata(o, cam, 828, 60, 104, 124, '#fff', '#7f93c2'), fio = Array.from({ length: 16 }, (_, i) => cer(v.fuori, '#fff', 0, 0, 2.4 + i % 3)); cartello(cam, 'Asti', 230, 92); cartello(cam, 'Torino', 560, 92);
+  const io = Clip.persona(o, cam, cam, { maglia: '#fff3c4', chiara: '#fff8dc', scura: '#e6d79c' }); const pens = o.g(cam); [[-29, 71, 6], [-23, 52, 9]].forEach(([x, y, r]) => cer(pens, '#fff', -x, y, r)); forma(pens, '#fff', 'M-64 30A34 34 0 0 1-60-34 42 42 0 0 1 16-54 38 38 0 0 1 72-10 32 32 0 0 1 50 42Z'); const sogno = capo(o, pens, 'maglione', ROSSO); tr(sogno, 2, -4, .95);
+  /* l'app: due colonne */
+  const ap = o.g(o.sopra); riq(ap, '#1f45ff', -4, -4, 968, 548); const tel = o.g(ap); riq(tel, '#0b0e1a', 176, 26, 608, 488, 34); riq(tel, '#f4f6fb', 190, 40, 580, 460, 22); ['Asti', 'Torino'].forEach((t, i) => { riq(tel, i ? '#dbe5fa' : '#fdeccd', 206 + i * 280, 56, 268, 428, 16); testo(tel, Clip.T(t), 340 + i * 280, 90, 22, '#14182a'); });
+  const TUTTI = [['giacca', '#2f8f6b', 0, 0, 0], ['maglione', ROSSO, 0, 1, 0], ['pantaloni', '#31457a', 0, 0, 1], ['maglietta', '#8b5cf6', 0, 1, 1], ['pantaloni', '#c98f5c', 0, 0, 2], ['maglietta', '#fff', 0, 1, 2], ['maglietta', '#ffd45c', 1, 0, 0], ['giacca', '#14182a', 1, 1, 0], ['pantaloni', '#5a6a94', 1, 0, 1]];
+  const schede = TUTTI.map(([tipo, c, col, a, b]) => { const g = o.g(tel), f = riq(g, '#fff', -58, -56, 116, 112, 14); if (c === '#fff') capo(o, g, tipo, '#c8d2e8').setAttribute('transform', 'scale(1.1)'); capo(o, g, tipo, c); return { g, f, x: 274 + col * 280 + a * 132, y: 166 + b * 126, rosso: c === ROSSO }; });
+  const cerca = o.g(ap); cer(cerca, '#fff', 0, 0, 56, { 'fill-opacity': .22, stroke: '#14182a', 'stroke-width': 11 }); riga(cerca, '#14182a', 18, 'M44 44L82 82'); const segno = o.g(ap); forma(segno, '#1f45ff', 'M0 0C-30-34-34-46-34-60A34 34 0 0 1 34-60C34-46 30-34 0 0Z', { stroke: '#fff', 'stroke-width': 5 }); cer(segno, '#fff', 0, -60, 13);
+  /* la valigia */
+  const va = o.g(o.sopra); riq(va, '#ffc9b8', -4, -4, 968, 548); riq(va, '#f3a48e', 0, 410, 960, 130); const giorni = [0, 1, 2].map(i => { const g = o.g(va); riq(g, '#fff', -62, -48, 124, 96, 18); forma(g, i === 2 ? '#8ea6d8' : '#a9bbdf', SIMB.nube, { transform: 'translate(0 -17) scale(2.3)' }); const f = [0, 1, 2].map(k => i === 2 ? riga(g, '#1f45ff', 4, `M${-14 + k * 14} 3l-4 12`) : cer(g, '#7fa0e8', -14 + k * 14, 9, 3.6)); testo(g, ['−2°', '0°', '4°'][i], 0, 42, 17, '#14182a'); return { g, f, i }; });
+  const cop = o.g(va); riq(cop, '#1c2f8f', 300, 214, 360, 140, 20); riq(cop, '#3c55cf', 316, 230, 328, 124, 12); riga(cop, '#1c2f8f', 5, 'M316 262L644 322M644 262L316 322', { 'stroke-opacity': .5 }); const DEN = [['pantaloni', '#31457a', -112, 7], ['giacca', '#2f8f6b', 112, 7.5], ['maglione', ROSSO, 0, 8]].map(([a, b, x, da]) => ({ g: capo(o, va, a, b), x, da })), fr = o.g(va); riq(fr, '#1f45ff', 288, 366, 384, 116, 20); riq(fr, '#1838d6', 288, 366, 384, 18, 9); riga(fr, '#fff', 9, 'M440 484C440 506 520 506 520 484'); for (const x of [340, 592]) riq(fr, '#ffd45c', x, 360, 28, 28, 6);
+  const cesto = o.g(va); forma(cesto, '#c98f5c', 'M-62-40H62L48 58H-48Z'); riga(cesto, '#8c5c36', 5, 'M-56-14H56M-52 14H52M-30-36L-22 56M0-36V56M30-36L22 56'); riq(cesto, '#8c5c36', -70, -50, 140, 16, 8); const sporca = o.g(va); capo(o, sporca, 'maglietta', '#fff'); forma(sporca, '#9a7b3f', 'M-12-4C-16-14 0-18 6-10 16-10 16 4 8 8 4 18-10 14-10 6-18 6-18-2-12-4Z'); const mosche = riga(sporca, '#6d8a3a', 4, 'M-20-44q-7-8 0-16M0-46q-7-8 0-16M20-44q-7-8 0-16');
+  /* si parte */
+  const st = o.g(o.sopra); riq(st, '#8fa6d6', -4, -4, 968, 548); const treno = o.g(st); riq(treno, '#f4f6fb', 0, 150, 1500, 236, 34); riq(treno, ROSSO, 0, 312, 1500, 24); for (let i = 0; i < 9; i++) { riq(treno, '#31457a', 60 + i * 158, 192, 108, 82, 12); } riq(treno, '#22283f', 20, 386, 1460, 22, 6); riq(st, '#6d80ab', 0, 404, 960, 30); riq(st, '#e3e9f5', 0, 426, 960, 120); riq(st, '#ffd45c', 0, 438, 960, 9);
+  const pal = o.g(st); riq(pal, '#22283f', 180, 120, 10, 312); riq(pal, '#1f45ff', 96, 96, 178, 52, 10); testo(pal, Clip.T('Torino'), 185, 131, 27);
+  const tro = o.g(st); riga(tro, '#22283f', 5, 'M-20-52V-120H16V-52'); riq(tro, '#1f45ff', -36, -56, 70, 98, 12); riga(tro, '#1838d6', 5, 'M-16-42V28M4-42V28M24-42V28'); cer(tro, '#22283f', -22, 48, 8); cer(tro, '#22283f', 20, 48, 8);
+  const tu = Clip.persona(o, st, st, { maglia: ROSSO, chiara: '#f2666a', scura: '#b93338' }), sci = o.g(st); riga(sci, '#ffd45c', 21, 'M-24-2Q0 14 26-4'); const coda = riga(sci, '#f0bb2f', 17); const neve = Array.from({ length: 46 }, (_, i) => cer(st, '#fff', 0, 0, 2.5 + i % 4));
+  const fine = Clip.buio(o, 14.4, '#dfe6f5');
+  return t => {
+    o.vista(t, [[0, [480, 270, 1]], [1.2, [480, 270, 1]], [2.2, [600, 268, 1.16]], [3.6, [560, 268, 1.12]]]);
+    fio.forEach((e, i) => metti(e, { cx: 830 + (i * 37 % 100) + Math.sin(t + i) * 4, cy: 56 + (i * 29 + t * 34) % 136 }));
+    const X = 806, fr1 = Math.sin(t * 42) * 1.3, pe = tra(t, .8, 1.1); io.posa(t, { b: [X + fr1, 352], s: [X - 5 + fr1, 278], t: [X - 16 + fr1, 194], p1: [X - 16, 502], p2: [X + 14, 500], lg: [77, 77], inPiedi: 1, m1: [X - 34 + fr1, 304], m2: [X - 4 + fr1, 312], v1: -1, v2: -1, riso: -6, noia: .3, idea: .35, inc: -3, gx: -13, gy: 2 });
+    const eP = molla((t - 1.1) / .5); tr(pens, 716, 122 + Math.sin(t * 2) * 3, Math.max(0, eP), 0, t > 1.1 ? 1 : 0); appesi[1].setAttribute('transform', `translate(230 ${228 - 5 * Math.abs(Math.sin(t * 4)) * fra(t, 1.6, 3.4, .3)}) scale(.84) rotate(${Math.sin(t * 5) * 5 * fra(t, 1.5, 3.5, .3)})`);
+    /* ricerca */
+    ap.setAttribute('opacity', tra(t, 3.5, 3.8) * (1 - tra(t, 6.8, 7.1))); const tro1 = tra(t, 5.35, 5.6); schede.forEach((q, i) => { const e = molla((t - 3.75 - i * .07) / .4), k = q.rosso ? 1 + .16 * molla((t - 5.35) / .45) : 1; tr(q.g, q.x, q.y, Math.max(0, e) * k, 0, t > 3.75 + i * .07 ? (q.rosso ? 1 : 1 - .6 * tro1) : 0); q.f.setAttribute('stroke', q.rosso && tro1 ? '#1f45ff' : 'none'); q.f.setAttribute('stroke-width', 6 * tro1); });
+    const pc = tappe(t, [[4.3, [760, 420]], [4.75, [690, 180]], [5.05, [560, 300]], [5.35, [406, 166]], [5.6, [406, 166]], [6, [560, 620]]]); tr(cerca, pc[0], pc[1], 1, 0, tra(t, 4.2, 4.4)); const ca = lim((t - 5.6) / .3); tr(segno, 406, 126 - (1 - ca) * 120, 1, 0, t > 5.6 ? 1 : 0);
+    /* valigia */
+    va.setAttribute('opacity', tra(t, 6.8, 7.1) * (1 - tra(t, 10.8, 11.1))); giorni.forEach(q => { const e = molla((t - 7.05 - q.i * .13) / .45); tr(q.g, 340 + q.i * 140, 92, Math.max(0, e), 0, t > 7.05 + q.i * .13 ? 1 : 0); q.f.forEach((x, k) => x.setAttribute('transform', `translate(0 ${(t * 14 + k * 5) % 10 - 4})`)); });
+    DEN.forEach((q, i) => { const p = tra(t, q.da + .5, q.da + 1.05); tr(q.g, mix(-80, 480 + q.x, p), mix(240, 346, p) - Math.sin(p * Math.PI) * 130, 1.25, mix(-120, [-5, 6, 0][i], p)); });
+    const a = tra(t, 9.15, 9.6), b = tra(t, 9.65, 10.2); tr(sporca, mix(mix(-80, 420, a), 832, b), mix(mix(300, 250, a), 386, b) - Math.sin(a * Math.PI) * 60 - Math.sin(b * Math.PI) * 150, 1.2 - .35 * b, mix(-90, 0, a) + b * 300, 1); mosche.setAttribute('opacity', 1 - b); tr(cesto, 832, 424, 1 + .06 * fra(t, 10.15, 10.4, .1)); va.append(cesto);
+    /* chiude la valigia */
+    const ch = tra(t, 10.35, 10.7); cop.setAttribute('transform', `translate(0 ${370 * ch}) scale(1 ${1 - ch})`); DEN.forEach(q => q.g.setAttribute('opacity', 1 - tra(t, 10.45, 10.65)));
+    /* partenza */
+    st.setAttribute('opacity', tra(t, 10.8, 11.1)); const T = t - 10.8; treno.setAttribute('transform', `translate(${mix(620, -260, 1 - Math.pow(1 - lim(T / 2.6), 3))} 0)`);
+    const W = mix(760, 520, lim(T / 3.6)), c = Clip.cammina(t, W, 336, 486), q = tu.posa(t, { ...c, m1: [W + 52, 340], v1: -1, riso: 13, aperta: .5, inc: Math.sin(t * 3) * 3 }); tr(tro, W + 98, 442, 1, 9); tr(sci, c.s[0] - 2, c.s[1] - 20, 1); coda.setAttribute('d', `M20-2Q44 ${6 + Math.sin(t * 5) * 6} 62 ${14 + Math.sin(t * 5 + 1) * 10}`);
+    neve.forEach((e, i) => metti(e, { cx: ((i * 83 + Math.sin(t + i) * 14 + T * 26) % 980 + 980) % 980 - 10, cy: (i * 61 + t * (60 + i % 5 * 14)) % 560 - 10 }));
+    fine(t);
+  };
+} };

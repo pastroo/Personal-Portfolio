@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Neve, un progetto di Riccardo Pastrone</title>
+<meta name="description" content="Nevica sullo schermo. La neve si accumula sulle finestre e cade quando le sposti.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/neve.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/neve.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/neve.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/neve.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="Neve, un progetto di Riccardo Pastrone">
+<meta property="og:description" content="Nevica sullo schermo. La neve si accumula sulle finestre e cade quando le sposti.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script src="js/base.js" defer></script>
+<script src="js/codice.js" defer></script>
+<script src="js/neve-motore.js" defer></script>
+<script src="js/neve.js" defer></script>
+<script src="js/clip/motore.js" defer></script>
+<script src="js/clip/neve.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Progetti</a><a href="studi.html">Studi</a><a href="chi-sono.html">Chi sono</a><a href="contatti.html">Contatti</a><button type="button" popovertarget="lingue" aria-label="Lingua: Italiano">Italiano</button><button type="button" class="cambia" popovertarget="tema" aria-label="Tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="neve.html" hreflang="it" lang="it" aria-current=true>Italiano</a></li><li><a href="en/neve.html" hreflang="en" lang="en">English</a></li><li><a href="zh/neve.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="fr/neve.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/neve.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Tema"><li><button type="button" value="auto">Come il dispositivo</button></li><li><button type="button" value="light">Chiaro</button></li><li><button type="button" value="dark">Scuro</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>Neve</h1><p>Nevica sullo schermo. La neve si accumula sulle finestre e cade quando le sposti.</p></div><dl class="fatti"><div><dt>Tecnologie</dt><dd>Swift, Core Animation</dd></div><div><dt>Dove gira</dt><dd>Mac, su ogni schermo collegato</dd></div><div><dt>Dimensione</dt><dd>632 righe, un solo file</dd></div></dl></div>
+<figure class="clip" data-clip="neve"></figure>
+<div class="prova"><h2>Provalo</h2>
+<div class="scena" id="scena"><div class="fin" tabindex="0" role="group" aria-label="Finestra trascinabile"><p>Aspetta che la neve si posi, poi trascinami.</p></div><div class="fin" tabindex="0" role="group" aria-label="Finestra trascinabile"><p>La neve si ferma solo dove il bordo è scoperto.</p></div><canvas aria-hidden="true"></canvas></div><div class="barra"><button class="btn alt" id="ferma" type="button">Ferma la neve</button></div><p class="nota"><a href="scrivania.html">Provala insieme alle altre sulla mia scrivania</a></p></div>
+<section class="par"><h2>L’idea</h2><div><p>Non serve a niente, ed è il bello. La domanda interessante però è seria: si può animare tutto lo schermo senza che il Mac se ne accorga?</p></div></section><section class="par"><h2>Come funziona</h2><div><ol class="passi"><li><div><h3>Una finestra trasparente</h3><p>Copre ogni schermo e lascia passare i clic.</p></div></li><li><div><h3>Fiocchi disegnati dalla scheda grafica</h3><p>I fiocchi in caduta sono affidati a Core Animation, senza lavoro del processore a ogni fotogramma.</p></div></li><li><div><h3>Mucchi che si assestano</h3><p>Ogni bordo è diviso in colonnine. La neve scivola verso quelle più basse e forma cumuli morbidi.</p></div></li><li><div><h3>Il distacco</h3><p>Quando una finestra si muove, il suo mucchio si spezza in zolle che cadono.</p></div></li></ol></div></section><section class="par"><h2>Scelte</h2><div><p>Per far crescere i mucchi bastano 15 aggiornamenti al secondo. L’app passa a 60 solo quando la neve cade da una finestra o ne stai trascinando una.</p><figure><pre tabindex="0"><code>for i in lo..&lt;hi {
+    let d = h[i] - h[i + 1]
+    if abs(d) &gt; 0.45 { let m = d / 3; h[i] -= m; h[i + 1] += m }
+}</code></pre><figcaption>Il passaggio che trasforma colonne irregolari in cumuli.</figcaption></figure></div></section>
+<a class="seguente" href="armadio.html"><div><p class="soft">Prossimo progetto</p><h2>Armadio</h2></div><div class="cop"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8a3340" d="M0 0H320V400H0Z"/><path fill="#2f4a6b" d="M320 0H640V400H320Z"/><path fill="#fff" fill-opacity=".85" d="M0 74H640V80H0Z"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M110 78v18l-46 26M110 96l46 26M230 78v18l-40 24M230 96l40 24M420 78v18l-44 26M420 96l44 26M540 78v18l-34 22M540 96l34 22"/></g><path fill="#e9c9a8" d="M64 120h92l14 190H50z"/><path fill="#c99f78" d="M108 120h5v190h-5z"/><path fill="#d9dde6" d="M190 118h22q18 14 36 0h22l26 52-24 12-6-12v96h-72v-96l-6 12-24-12z"/><path fill="#f7f7f8" d="M376 120h24q20 16 40 0h24l28 60-26 12-6-12v112h-80V180l-6 12-26-12z"/><path fill="#c9ccd4" d="M417 134h5v158h-5z"/><path fill="#86a7d6" d="M506 116h68l10 200h-34l-10-140-10 140h-34z"/></svg></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>Hai un progetto o un tirocinio in mente?</h2><p>Scrivimi un’email o un messaggio su LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="contatti.html">Tutti i contatti</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

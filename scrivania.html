@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>La mia scrivania, di Riccardo Pastrone</title>
+<meta name="description" content="Un Mac disegnato in cui Koi Desktop, Neve, NotchIsland e LocalFlow funzionano insieme.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/scrivania.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/scrivania.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/scrivania.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/scrivania.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/scrivania.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/scrivania.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/scrivania.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="La mia scrivania, di Riccardo Pastrone">
+<meta property="og:description" content="Un Mac disegnato in cui Koi Desktop, Neve, NotchIsland e LocalFlow funzionano insieme.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/scrivania.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script src="js/base.js" defer></script>
+<script src="js/laghetto.js" defer></script>
+<script src="js/neve-motore.js" defer></script>
+<script src="js/frasi.js" defer></script>
+<script src="js/notch.js" defer></script>
+<script src="js/scrivania.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Progetti</a><a href="studi.html">Studi</a><a href="chi-sono.html">Chi sono</a><a href="contatti.html">Contatti</a><button type="button" popovertarget="lingue" aria-label="Lingua: Italiano">Italiano</button><button type="button" class="cambia" popovertarget="tema" aria-label="Tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="scrivania.html" hreflang="it" lang="it" aria-current=true>Italiano</a></li><li><a href="en/scrivania.html" hreflang="en" lang="en">English</a></li><li><a href="zh/scrivania.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="fr/scrivania.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/scrivania.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Tema"><li><button type="button" value="auto">Come il dispositivo</button></li><li><button type="button" value="light">Chiaro</button></li><li><button type="button" value="dark">Scuro</button></li></ul></header>
+<main id="contenuto">
+<div class="in"><div class="testa"><div><h1>La mia scrivania</h1><p>Quattro delle mie app accese insieme. Provale: dal Dock le spegni e le riaccendi.</p></div></div>
+<div class="palco"><div id="scrivania">
+<div class="liv" id="livkoi"><canvas id="acqua" aria-hidden="true"></canvas><i class="angolo"></i></div>
+<div class="liv" id="finestre"><div id="menubar"><span>Scrivania</span><span id="orologio"></span></div>
+<div class="fin" data-f="quinte" tabindex="0" role="group" aria-label="Dietro le quinte"><div class="titolo"><i></i><i></i><button type="button" aria-pressed="false" aria-label="Ingrandisci la finestra"></button>Dietro le quinte</div><div class="corpo"><dl class="quinte"><div><dt>Koi Desktop</dt><dd id="qkoi"></dd></div><div><dt>Neve</dt><dd id="qneve"></dd></div><div><dt>NotchIsland</dt><dd id="qnotch"></dd></div><div><dt>LocalFlow</dt><dd id="qlf"></dd></div></dl></div></div>
+<div class="fin" data-f="prove" tabindex="0" role="group" aria-label="Cose da provare"><div class="titolo"><i></i><i></i><button type="button" aria-pressed="false" aria-label="Ingrandisci la finestra"></button>Cose da provare</div><div class="corpo"><ul class="prove"><li data-fai="finestra">Trascina una finestra con la neve sopra</li><li data-fai="acqua">Clicca l’acqua e chiama i pesci</li><li data-fai="notch">Apri il notch, in alto al centro</li><li data-fai="file">Scuoti il file mentre lo trascini, poi lascialo nel cestino</li><li data-fai="detta">Detta una frase nella nota</li><li data-fai="livelli">Separa i livelli con il pulsante qui sotto</li></ul></div></div>
+<div class="fin" data-f="note" tabindex="0" role="group" aria-label="Note"><div class="titolo"><i></i><i></i><button type="button" aria-pressed="false" aria-label="Ingrandisci la finestra"></button>Note</div><div class="corpo"><textarea id="nota" spellcheck="false" aria-label="Testo della nota">Cose da fare</textarea><button class="btn tasto" id="premi" type="button">Tieni premuto per dettare</button></div></div>
+<div class="file" id="file" role="button" tabindex="0">tesina.pdf</div><div id="cesto" role="status"></div>
+<div id="dock" role="group" aria-label="Dock" style="z-index:780"><button type="button" data-app="koi" aria-pressed="true"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#1f7a72" d="M0 0H50V50H0Z"/><circle cx="25" cy="25" r="19" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/><g transform="translate(27 25) rotate(-35) scale(.24)"><g transform="translate(0 0) rotate(0) scale(1)"><path fill="#fff" fill-opacity=".75" d="M-52 0Q-84 -26 -96 -22Q-82 0 -98 20Q-84 24 -52 0ZM18 -14Q4 -40 -10 -38Q-4 -24 -2 -12ZM18 14Q4 40 -10 38Q-4 24 -2 12Z"/><path fill="#fff" d="M62 0C54 -20 10 -24 -56 0C10 24 54 20 62 0Z"/><path fill="#f0562b" d="M46 -10C36 -16 24 -17 16 -16C22 -4 22 6 14 14C30 14 40 4 46 -10ZM-4 -14C-18 -11 -28 -8 -38 -5C-28 4 -14 6 -2 2Z"/></g></g></svg>Koi Desktop</button><button type="button" data-app="neve" aria-pressed="true"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#1b3a78" d="M0 0H50V50H0Z"/><path d="M25 10V40M12 17.5 38 32.5M12 32.5 38 17.5M20.5 12.5 25 17 29.5 12.5M20.5 37.5 25 33 29.5 37.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Neve</button><button type="button" data-app="notch" aria-pressed="true"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#5c87f0" d="M0 0H50V50H0Z"/><path d="M8 0H42V20a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8Z"/><circle cx="18" cy="15" r="5" fill="#ff6a3d"/><path fill="#fff" d="M28 12h9v2.5h-9zM28 17h6v2.5h-6z"/></svg>NotchIsland</button><button type="button" data-app="localflow" aria-pressed="true"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#1f45ff" d="M0 0H50V50H0Z"/><path d="M11 22V28M18 16V34M25 10V40M32 17V33M39 22V28" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>LocalFlow</button></div><i class="angolo"></i></div>
+<div class="liv" id="livneve"><canvas id="fiocchi" aria-hidden="true"></canvas><i class="angolo"></i></div>
+<div class="liv" id="livnotch"><div id="notch" data-chiuso><button type="button" aria-expanded="false" aria-label="Notch"></button><div class="dentro"><div class="scelte" id="schede" role="group" aria-label="Schede"><button type="button" data-s="musica" aria-pressed="true">Musica</button><button type="button" data-s="appunti" aria-pressed="false">Appunti</button><button type="button" data-s="agenda" aria-pressed="false">Agenda</button><button type="button" data-s="timer" aria-pressed="false">Timer</button></div><div class="pan" id="pannello"></div></div></div><div id="voce" data-fase="pronto"><div class="onda" aria-hidden="true"></div><b id="statolf" role="status"></b><p></p></div><i class="angolo"></i></div>
+</div><span class="eti" aria-hidden="true">Koi Desktop</span><span class="eti" aria-hidden="true">Finestre e Dock</span><span class="eti" aria-hidden="true">Neve</span><span class="eti" aria-hidden="true">NotchIsland</span></div>
+<div class="comandi-s"><div class="act"><button class="btn" id="livelli" type="button" aria-pressed="false">Separa i livelli</button><button class="btn alt" id="riordina" type="button">Rimetti in ordine</button></div><label>Ora del giorno: <output id="cielo"></output><input id="ora" type="range" min="0" max="23.5" step=".5" value="12"></label></div>
+<p class=nota>Con la tastiera, per dettare puoi tenere premuta l’Opzione destra, come nell’app vera. Le frasi sono di esempio e il microfono non viene usato.</p>
+<section class="par"><h2>Un posto per ognuna</h2><div><ol class='ordine'><li><h3><a href="notchisland.html">NotchIsland</a></h3><p>Sta sopra a tutto, anche alla barra dei menu, perché si deve poter aprire sempre.</p></li><li><h3><a href="neve.html">Neve</a></h3><p>Una finestra trasparente sopra le altre e sopra il Dock. Lascia passare i clic, quindi non dà fastidio.</p></li><li><h3><a href="localflow.html">LocalFlow</a></h3><p>Non ha una finestra sua: vive nella barra dei menu e scrive in quella che stai usando.</p></li><li><h3><a href="koi-desktop.html">Koi Desktop</a></h3><p>Sta sotto a tutte le finestre, al posto dello sfondo. Se lo copri quasi del tutto, si ferma.</p></li></ol></div></section>
+<section class="par"><h2>Che cosa è vero e che cosa no</h2><div><p>I mucchi di neve, l’area coperta del laghetto e lo scuotimento del file usano le stesse formule delle app.</p><p>Il Mac, le finestre e i pesci sono disegnati per questa pagina. Quello che scrivi nella nota non viene salvato né inviato.</p></div></section>
+</div>
+</main>
+<footer class="piede"><div class="in"><h2>Hai un progetto o un tirocinio in mente?</h2><p>Scrivimi un’email o un messaggio su LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="contatti.html">Tutti i contatti</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Saq2pbE3LxegUp6yw7oJ4XAeM7l2XSn3hqxP5NWlC/g='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Neve, a project by Riccardo Pastrone</title>
+<meta name="description" content="It snows on the screen. Snow piles up on windows and falls when you move them.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="../js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/en/neve.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/neve.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/neve.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/neve.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/neve.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/neve.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="Neve, a project by Riccardo Pastrone">
+<meta property="og:description" content="It snows on the screen. Snow piles up on windows and falls when you move them.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/en/neve.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="../img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="preload" href="../font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/sito.css">
+<script src="../js/base.js" defer></script>
+<script src="../js/codice.js" defer></script>
+<script src="../js/neve-motore.js" defer></script>
+<script src="../js/neve.js" defer></script>
+<script>window.TESTI_CLIP={"Riproduci":"Play","Pausa":"Pause","Animazione: in piena estate, sullo schermo comincia a nevicare; la neve si posa sulle finestre e cade quando si spostano.":"Animation: in the middle of summer it starts snowing on the screen; snow settles on the windows and falls when they move.","È agosto e si muore di caldo.":"It’s August and it’s boiling hot.","Apro Neve, e sullo schermo comincia a nevicare.":"I open Neve, and it starts snowing on the screen.","La neve si posa sulle finestre. Se ne sposto una, cade.":"Snow settles on the windows. If I move one, it falls.","Non serve a niente, ed è il bello.":"It’s useless, and that’s the beauty of it."}</script>
+<script src="../js/clip/motore.js" defer></script>
+<script src="../js/clip/neve.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Skip to content</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Projects</a><a href="studi.html">Studies</a><a href="chi-sono.html">About</a><a href="contatti.html">Contact</a><button type="button" popovertarget="lingue" aria-label="Language: English">English</button><button type="button" class="cambia" popovertarget="tema" aria-label="Theme" title="Theme"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="../neve.html" hreflang="it" lang="it">Italiano</a></li><li><a href="../en/neve.html" hreflang="en" lang="en" aria-current=true>English</a></li><li><a href="../zh/neve.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../fr/neve.html" hreflang="fr" lang="fr">Français</a></li><li><a href="../es/neve.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Theme"><li><button type="button" value="auto">Same as device</button></li><li><button type="button" value="light">Light</button></li><li><button type="button" value="dark">Dark</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>Neve</h1><p>It snows on the screen. Snow piles up on windows and falls when you move them.</p></div><dl class="fatti"><div><dt>Built with</dt><dd>Swift, Core Animation</dd></div><div><dt>Runs on</dt><dd>Mac, on every connected display</dd></div><div><dt>Size</dt><dd>632 lines, one file</dd></div></dl></div>
+<figure class="clip" data-clip="neve"></figure>
+<div class="prova"><h2>Try it</h2>
+<div class="scena" id="scena"><div class="fin" tabindex="0" role="group" aria-label="Draggable window"><p>Let the snow settle, then drag me.</p></div><div class="fin" tabindex="0" role="group" aria-label="Draggable window"><p>Snow only lands where the edge is exposed.</p></div><canvas aria-hidden="true"></canvas></div><div class="barra"><button class="btn alt" id="ferma" type="button">Stop the snow</button></div><p class="nota"><a href="scrivania.html">Try it with the others on my desktop</a></p></div>
+<section class="par"><h2>The idea</h2><div><p>It serves no purpose, and that’s the charm. The question behind it is a serious one: can you animate the whole screen without the Mac noticing?</p></div></section><section class="par"><h2>How it works</h2><div><ol class="passi"><li><div><h3>A transparent window</h3><p>It covers each display and lets clicks through.</p></div></li><li><div><h3>Flakes drawn by the graphics chip</h3><p>Falling flakes are handed to Core Animation, with no processor work per frame.</p></div></li><li><div><h3>Piles that settle</h3><p>Each edge is split into thin columns. Snow slides to the lower ones and forms soft mounds.</p></div></li><li><div><h3>Letting go</h3><p>When a window moves, its pile breaks into chunks that fall.</p></div></li></ol></div></section><section class="par"><h2>Choices</h2><div><p>15 updates a second are enough for piles to grow. The app goes up to 60 only when snow is falling off a window or you’re dragging one.</p><figure><pre tabindex="0"><code>for i in lo..&lt;hi {
+    let d = h[i] - h[i + 1]
+    if abs(d) &gt; 0.45 { let m = d / 3; h[i] -= m; h[i + 1] += m }
+}</code></pre><figcaption>The step that turns uneven columns into mounds.</figcaption></figure></div></section>
+<a class="seguente" href="armadio.html"><div><p class="soft">Next project</p><h2>Armadio</h2></div><div class="cop"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#8a3340" d="M0 0H320V400H0Z"/><path fill="#2f4a6b" d="M320 0H640V400H320Z"/><path fill="#fff" fill-opacity=".85" d="M0 74H640V80H0Z"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M110 78v18l-46 26M110 96l46 26M230 78v18l-40 24M230 96l40 24M420 78v18l-44 26M420 96l44 26M540 78v18l-34 22M540 96l34 22"/></g><path fill="#e9c9a8" d="M64 120h92l14 190H50z"/><path fill="#c99f78" d="M108 120h5v190h-5z"/><path fill="#d9dde6" d="M190 118h22q18 14 36 0h22l26 52-24 12-6-12v96h-72v-96l-6 12-24-12z"/><path fill="#f7f7f8" d="M376 120h24q20 16 40 0h24l28 60-26 12-6-12v112h-80V180l-6 12-26-12z"/><path fill="#c9ccd4" d="M417 134h5v158h-5z"/><path fill="#86a7d6" d="M506 116h68l10 200h-34l-10-140-10 140h-34z"/></svg></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>Have a project or an internship in mind?</h2><p>Send me an email or a message on LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Résumé</a></li><li><a href="contatti.html">All contacts</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>RK Keyboard, un progetto di Riccardo Pastrone</title>
+<meta name="description" content="Il programma per configurare la mia tastiera era per Windows. Ora la imposto dal Mac, con un’app che ho scritto studiando come comunica.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/rk-keyboard.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/rk-keyboard.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/rk-keyboard.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/rk-keyboard.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/rk-keyboard.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/rk-keyboard.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/rk-keyboard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="RK Keyboard, un progetto di Riccardo Pastrone">
+<meta property="og:description" content="Il programma per configurare la mia tastiera era per Windows. Ora la imposto dal Mac, con un’app che ho scritto studiando come comunica.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/rk-keyboard.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script src="js/base.js" defer></script>
+<script src="js/codice.js" defer></script>
+<script src="js/tastiera.js" defer></script>
+<script src="js/clip/motore.js" defer></script>
+<script src="js/clip/rk-keyboard.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Progetti</a><a href="studi.html">Studi</a><a href="chi-sono.html">Chi sono</a><a href="contatti.html">Contatti</a><button type="button" popovertarget="lingue" aria-label="Lingua: Italiano">Italiano</button><button type="button" class="cambia" popovertarget="tema" aria-label="Tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="rk-keyboard.html" hreflang="it" lang="it" aria-current=true>Italiano</a></li><li><a href="en/rk-keyboard.html" hreflang="en" lang="en">English</a></li><li><a href="zh/rk-keyboard.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="fr/rk-keyboard.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/rk-keyboard.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Tema"><li><button type="button" value="auto">Come il dispositivo</button></li><li><button type="button" value="light">Chiaro</button></li><li><button type="button" value="dark">Scuro</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>RK Keyboard</h1><p>Il programma per configurare la mia tastiera era per Windows. Ora la imposto dal Mac, con un’app che ho scritto studiando come comunica.</p></div><dl class="fatti"><div><dt>Tecnologie</dt><dd>Swift, SwiftUI, IOKit HID</dd></div><div><dt>Dove gira</dt><dd>Mac, con tastiera RK N80 via USB</dd></div><div><dt>Cosa imposta</dt><dd>Tasti, macro, luci, schermo</dd></div></dl></div>
+<figure class="clip" data-clip="rk-keyboard"></figure>
+<div class="prova"><h2>Provalo</h2>
+<div id="kb" aria-hidden="true"></div><div class="barra"><div class="scelte" id="effetti" role="group" aria-label="Effetti luce"></div></div>
+<div class="barra"><label for="colore">Colore</label><input id="colore" type="color" value="#1f45ff"><label for="velocita">Velocità</label><input id="velocita" type="range" min="1" max="5" value="3" style="width:180px"></div>
+<p class=nota>I 17 effetti dell’anteprima, con le stesse formule dell’app. Le animazioni vere stanno nel firmware della tastiera: queste le ho ricostruite.</p></div>
+<section class="par"><h2>Il problema</h2><div><p>La RK N80 ha 81 tasti programmabili, luci per ogni tasto e un piccolo schermo a colori. Il programma ufficiale che avevo era un eseguibile per Windows, e il protocollo non è documentato.</p><p>L’obiettivo era un’app nativa, senza driver né estensioni di sistema.</p></div></section><section class="par"><h2>Che cosa riceve la tastiera</h2><div><p>Ogni tasto è descritto da 4 byte. Clicca un tasto sulla tastiera qui sopra, scegli la nuova funzione e guarda come cambia il messaggio.</p><div class="quadro"><p>Tasto scelto: <strong id="tastoscelto"></strong></p><br><label for="funzione">Nuova funzione</label><select id="funzione"></select><br><br><p>I suoi 4 byte, nell’ordine in cui partono</p><div class="byte" id="valore" aria-live="polite"></div><br><p>L’intestazione del pacchetto</p><div class="byte" id="intestazione"></div></div><p class=nota>Il messaggio completo contiene 126 posizioni da 4 byte: 504 byte, spediti in un unico pacchetto da 520. Qui non viene inviato nulla, è solo una simulazione.</p></div></section><section class="par"><h2>Come ci sono arrivato</h2><div><ol class="passi"><li><div><h3>Studiare il driver</h3><p>Dal codice disassemblato del programma per Windows ho ricavato i comandi e il formato dei pacchetti.</p></div></li><li><div><h3>Trovare il canale giusto</h3><p>La tastiera si presenta come più dispositivi insieme. L’app cerca quello con un messaggio da 520 byte.</p></div></li><li><div><h3>Leggere prima di scrivere</h3><p>L’app legge la configurazione, controlla la firma 5A A5 e solo dopo scrive.</p></div></li><li><div><h3>Confermare ogni blocco</h3><p>Un fotogramma dello schermo pesa 32.768 byte. Parte a blocchi, e un blocco senza conferma viene rispedito.</p></div></li></ol></div></section><section class="par"><h2>Scelte</h2><div><p>Di alcuni byte non conosco il significato. Per questo modifico sempre il blocco letto dalla tastiera, senza ricrearlo da zero: quello che non capisco resta com’era.</p><figure><pre tabindex="0"><code>public init?(bytes: [UInt8]) {
+    guard bytes.count == RKProtocol.configSize,
+          bytes[0x7E] == 0x5A, bytes[0x7F] == 0xA5
+    else { return nil }
+    self.bytes = bytes
+}</code></pre><figcaption>Se la firma non torna, la configurazione viene rifiutata.</figcaption></figure><p>Un secondo programma, rkcheck, confronta i pacchetti costruiti con i valori attesi e simula anche l’invio allo schermo, senza bisogno della tastiera.</p></div></section><section class="par"><h2>Cosa ho sbagliato</h2><div><div class="passi-liberi"><div><h3>L’errore</h3><p>I 21 controlli sui byte erano tutti superati, ma con la tastiera collegata l’app non la trovava. Cercavo il canale di configurazione come dispositivo separato, nel modo in cui lo presenta Windows.</p></div><div><h3>La causa</h3><p>Ho letto come macOS vede la tastiera, senza scriverle nulla. Il Mac riunisce i canali della stessa interfaccia e ne dichiara solo il primo: quello che cercavo era nascosto dentro.</p></div><div><h3>La correzione</h3><p>Ora l’app legge il descrittore HID, cioè la descrizione che la tastiera dà di sé, e cerca lì il messaggio da 520 byte.</p></div><div><h3>Che cosa ne ho ricavato</h3><p>I controlli provavano i pacchetti, non il collegamento. Un programma che parla con un dispositivo va provato presto sul dispositivo vero.</p></div></div></div></section><section class="par"><h2>Limiti</h2><div><ul class="elenco"><li>Funziona solo via USB: con il Bluetooth la tastiera non è configurabile.</li><li>Supporta un solo modello, la N80.</li></ul></div></section>
+<a class="seguente" href="localflow.html"><div><p class="soft">Prossimo progetto</p><h2>LocalFlow</h2></div><div class="cop blu"><div class="onda" aria-hidden="true"><i style="height:8px"></i><i style="height:27px"></i><i style="height:47px"></i><i style="height:56px"></i><i style="height:49px"></i><i style="height:27px"></i><i style="height:15px"></i><i style="height:37px"></i><i style="height:45px"></i><i style="height:38px"></i><i style="height:23px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:15px"></i><i style="height:27px"></i><i style="height:35px"></i><i style="height:30px"></i><i style="height:11px"></i><i style="height:30px"></i><i style="height:52px"></i><i style="height:59px"></i><i style="height:50px"></i><i style="height:28px"></i><i style="height:11px"></i><i style="height:26px"></i><i style="height:28px"></i><i style="height:19px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:12px"></i><i style="height:29px"></i><i style="height:45px"></i><i style="height:50px"></i><i style="height:39px"></i><i style="height:15px"></i><i style="height:28px"></i><i style="height:48px"></i><i style="height:53px"></i><i style="height:42px"></i><i style="height:23px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:8px"></i><i style="height:18px"></i></div><p><s>ehm</s> ci vediamo alle quattro in aula studio</p></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>Hai un progetto o un tirocinio in mente?</h2><p>Scrivimi un’email o un messaggio su LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="contatti.html">Tutti i contatti</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Diario, un progetto di Riccardo Pastrone</title>
+<meta name="description" content="Esami, progetti, abitudini, libri e sport. Una sola app, che si apre sulla giornata di oggi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script src="js/tema.js"></script>
+<link rel="canonical" href="https://pastroo.github.io/Personal-Portfolio/diario.html">
+<link rel="alternate" hreflang="it" href="https://pastroo.github.io/Personal-Portfolio/diario.html">
+<link rel="alternate" hreflang="en" href="https://pastroo.github.io/Personal-Portfolio/en/diario.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pastroo.github.io/Personal-Portfolio/zh/diario.html">
+<link rel="alternate" hreflang="fr" href="https://pastroo.github.io/Personal-Portfolio/fr/diario.html">
+<link rel="alternate" hreflang="es" href="https://pastroo.github.io/Personal-Portfolio/es/diario.html">
+<link rel="alternate" hreflang="x-default" href="https://pastroo.github.io/Personal-Portfolio/diario.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riccardo Pastrone">
+<meta property="og:title" content="Diario, un progetto di Riccardo Pastrone">
+<meta property="og:description" content="Esami, progetti, abitudini, libri e sport. Una sola app, che si apre sulla giornata di oggi.">
+<meta property="og:url" content="https://pastroo.github.io/Personal-Portfolio/diario.html">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://pastroo.github.io/Personal-Portfolio/img/anteprima-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="icon" href="img/icona-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script src="js/clip/motore.js" defer></script>
+<script src="js/clip/diario.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="in"><nav aria-label="Menu"><a href="index.html">Riccardo Pastrone</a><a href="progetti.html" aria-current="true">Progetti</a><a href="studi.html">Studi</a><a href="chi-sono.html">Chi sono</a><a href="contatti.html">Contatti</a><button type="button" popovertarget="lingue" aria-label="Lingua: Italiano">Italiano</button><button type="button" class="cambia" popovertarget="tema" aria-label="Tema" title="Tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav><ul id="lingue" class="menu" popover><li><a href="diario.html" hreflang="it" lang="it" aria-current=true>Italiano</a></li><li><a href="en/diario.html" hreflang="en" lang="en">English</a></li><li><a href="zh/diario.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="fr/diario.html" hreflang="fr" lang="fr">Français</a></li><li><a href="es/diario.html" hreflang="es" lang="es">Español</a></li></ul><ul id="tema" class="menu" popover aria-label="Tema"><li><button type="button" value="auto">Come il dispositivo</button></li><li><button type="button" value="light">Chiaro</button></li><li><button type="button" value="dark">Scuro</button></li></ul></header>
+<main id="contenuto">
+<article class="in"><div class="testa"><div><h1>Diario</h1><p>Esami, progetti, abitudini, libri e sport. Una sola app, che si apre sulla giornata di oggi.</p></div><dl class="fatti"><div><dt>Tecnologie</dt><dd>Swift, SwiftUI, EventKit</dd></div><div><dt>Dove gira</dt><dd>Mac</dd></div><div><dt>Stato</dt><dd>In sviluppo</dd></div></dl></div>
+<figure class="clip" data-clip="diario"></figure>
+<div class="prova"><img class="foto" src="img/diario.jpg" width="1600" height="933" alt="Pagina Oggi: attività, agenda, prossimo esame, progetti e abitudini"><p class=nota>La pagina Oggi, con dati di esempio.</p></div>
+<section class="par"><h2>Il problema</h2><div><p>Esami, progetti e impegni di solito stanno in app diverse. Diario li riunisce in una pagina che risponde a una domanda: che cosa faccio oggi?</p></div></section><section class="par"><h2>Che cosa contiene</h2><div><ul class="elenco"><li>Nove sezioni, dall’università alle passioni, con la pagina Oggi che le riassume.</li><li>Un conto alla rovescia per il prossimo esame, a palette come un tabellone di stazione.</li><li>Il calendario per giorno, settimana, mese e anno, collegato a quello di macOS.</li><li>Barre di avanzamento che si trascinano, senza finestre in cui scrivere percentuali.</li></ul></div></section><section class="par"><h2>Scelte</h2><div><p>Il primo avvio non mostra una pagina vuota ma un esempio completo, che si toglie con un clic. Non servono password e i dati restano in un file sul Mac.</p><img class="foto" src="img/diario-benvenuto.jpg" width="1400" height="902" loading="lazy" alt="Schermata di benvenuto con nome e corso di studi"><p>Se il file dei dati si rovina, l’app non lo sovrascrive: lo mette da parte e riparte.</p></div></section><section class="par"><h2>Limiti</h2><div><ul class="elenco"><li>I risultati sportivi sono ancora di esempio.</li><li>È solo per Mac, senza sincronizzazione con il telefono.</li></ul></div></section>
+<a class="seguente" href="r4-launcher.html"><div><p class="soft">Prossimo progetto</p><h2>R4 Launcher</h2></div><div class="cop" style="background:#c9d3dd"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="170" y="14" width="300" height="184" rx="18" fill="#f7f8fa"/><rect x="170" y="204" width="300" height="184" rx="18" fill="#f7f8fa"/><path fill="#aeb8c4" d="M190 196H450V206H190Z"/><rect x="224" y="30" width="192" height="146" rx="4"/><rect x="224" y="222" width="192" height="146" rx="4"/><rect x="288" y="54" width="64" height="64" rx="8" fill="#1f45ff"/><path fill="#fff" d="M304 78h32v8h-32zM316 66h8v32h-8zM264 134h112v9H264z"/><path fill="#8b8b8b" d="M286 152h68v7h-68z"/><path fill="#1f45ff" d="M232 262h176v18H232z"/><path fill="#fff" d="M240 240h84v8h-84zM240 267h118v8H240zM240 294h96v8h-96zM240 321h128v8H240zM240 346h72v8h-72z"/><path fill="#8d99a8" d="M190 268h12v-12h10v12h12v10h-12v12h-10v-12h-12z" transform="translate(-10 0)"/><g fill="#8d99a8"><circle cx="443" cy="258" r="7"/><circle cx="443" cy="288" r="7"/><circle cx="428" cy="273" r="7"/><circle cx="458" cy="273" r="7"/></g></svg></div></a></article>
+</main>
+<footer class="piede"><div class="in"><h2>Hai un progetto o un tirocinio in mente?</h2><p>Scrivimi un’email o un messaggio su LinkedIn.</p><ul><li><a href="mailto:riccardo.past@icloud.com">Email</a></li><li><a href="https://www.linkedin.com/in/riccardo-pastrone/">LinkedIn</a></li><li><a href="https://github.com/pastroo">GitHub</a></li><li><a href="cv.html">Curriculum</a></li><li><a href="contatti.html">Tutti i contatti</a></li></ul><small>© 2026 Riccardo Pastrone</small></div></footer>
+</body>
+</html>
