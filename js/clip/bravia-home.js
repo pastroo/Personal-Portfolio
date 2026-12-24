@@ -1,11 +1,11 @@
 /* Bravia Home: la sera, davanti al televisore. */
 (() => {
 const { metti, lim, tra, molla, mix, tappe, tinta, tappeCol, arto } = Clip;
-Clip.scene['bravia-home'] = { durata: 14.4, etichetta: 'Animazione: una persona accende il televisore, trova una schermata affollata, la sistema dal computer e si gode un film.', parti: [
+Clip.scene['bravia-home'] = { durata: 15, etichetta: 'Animazione: una persona accende il televisore, trova una schermata affollata, la sistema dal computer e si gode un film.', parti: [
   [0, 'Accendo il televisore: la Home è piena di cose che non uso.'],
   [4.7, 'Mi collego dal computer e spengo 28 componenti, senza cancellarne nessuno.'],
-  [7.7, 'Al loro posto metto una Home scritta da me. Lo sfondo prende il colore di quello che scelgo.'],
-  [11.4, 'Ora accendo e trovo subito quello che voglio vedere.']
+  [7.7, 'Al loro posto metto una Home scritta da me. Tengo premuto OK e sposto la mia app preferita al primo posto.'],
+  [12.4, 'Ora accendo e trovo subito quello che voglio vedere.']
 ],
 crea(scena) {
 const NS = 'http://www.w3.org/2000/svg';
@@ -25,7 +25,6 @@ const defs = s('defs');
 const grad = (id, tipo, attr, passi) => { const g = s(tipo, { id, ...attr }, defs); return passi.map(p => s('stop', { offset: p[0], 'stop-color': p[1], 'stop-opacity': p[2] ?? 1 }, g)); };
 const luce = grad('luce', 'radialGradient', { gradientUnits: 'userSpaceOnUse', cx: 298, cy: 205, r: 620 }, [[0, '#fff', .62], [.45, '#fff', .3], [1, '#fff', 0]]);
 grad('lampada', 'radialGradient', { gradientUnits: 'userSpaceOnUse', cx: 893, cy: 176, r: 230 }, [[0, '#ffd58a', .5], [1, '#ffd58a', 0]]);
-const sfondoTv = grad('sfondoTv', 'radialGradient', { cx: .72, cy: .22, r: .75 }, [[0, '#fff', .95], [.6, '#fff', .3], [1, '#fff', 0]]);
 s('rect', { width: 500, height: 281, rx: 3 }, s('clipPath', { id: 'schermo' }, defs));
 s('rect', { x: 600, y: 46, width: 128, height: 150, rx: 3 }, s('clipPath', { id: 'vetro' }, defs));
 const cam = s('g');
@@ -93,15 +92,11 @@ s('rect', { x: -9, y: -9, width: 518, height: 299, rx: 9, fill: '#05070f' }, tv)
 const dentro = s('g', { 'clip-path': 'url(#schermo)' }, tv);
 s('path', { d: 'M0 0H500V281H0Z', fill: '#080a12' }, dentro);
 const acceso = s('g', {}, dentro);
-const sfondo = s('path', { d: 'M0 0H500V281H0Z', fill: 'url(#sfondoTv)' }, acceso);
-const nuova = s('g', {}, acceso);
-const scritta = (t, x, y, d, p, op = 1, anc = 'start') => { const e = s('text', { x, y, 'font-size': d, 'font-weight': p, 'fill-opacity': op, 'text-anchor': anc, fill: '#fff', 'font-family': 'Geist,system-ui,sans-serif' }, nuova); e.textContent = t; return e; };
-scritta(Clip.T('Buonasera'), 20, 32, 15, 500, .85); scritta('21:30', 480, 32, 15, 600, 1, 'end');
-s('circle', { cx: 424, cy: 27, r: 5, fill: '#ffd58a' }, nuova);
-const fantasma = s('path', { fill: '#fff', 'fill-opacity': .22 }, nuova);
-const titolo = s('g', {}, nuova); s('path', { stroke: '#fff', 'stroke-width': 17, 'stroke-linecap': 'round', d: 'M29 98H130' }, titolo); s('path', { stroke: '#fff', 'stroke-opacity': .45, 'stroke-width': 7, 'stroke-linecap': 'round', d: 'M24 121H102' }, titolo);
-s('rect', { x: 20, y: 138, width: 74, height: 28, rx: 14, fill: '#fff' }, nuova); s('path', { d: 'M38 145L49 152 38 159Z', fill: '#080a12' }, nuova); s('path', { d: 'M57 152H78', stroke: '#080a12', 'stroke-width': 5, 'stroke-linecap': 'round' }, nuova);
-s('rect', { x: 102, y: 138, width: 62, height: 28, rx: 14, fill: '#fff', 'fill-opacity': .2 }, nuova); s('path', { d: 'M118 152H148', stroke: '#fff', 'stroke-width': 5, 'stroke-linecap': 'round' }, nuova);
+const nuova = s('g', {}, acceso), casa = Clip.homeTv(s, defs, nuova);
+casa.cielo(20); casa.ora.textContent = '20:30'; casa.data.textContent += '\u2003' + Clip.T('8°, sereno');
+/* seconda riga di app, che spunta sotto la barra */
+['#23283a', '#0f3b46', '#d9573f', '#5b3cc4', '#1d2536', '#2a3350'].forEach((c, i) => s('rect', { x: 20.8 + i * 78.1, y: 265, width: 67.7, height: 38, rx: 5.7, fill: c, stroke: '#fff', 'stroke-opacity': .14 }, casa.pagina));
+const ombra = s('rect', { rx: 8, fill: '#000' }, nuova);
 /* riquadri della vecchia Home: 8 righe da 6; sei restano */
 const VIVI = [[4, 0, 'play', '#ff4d5e'], [2, 1, 'nota', '#2f6bff'], [4, 2, 'stella', '#ffb224'], [3, 3, 'pesce', '#14b8a6'], [1, 4, 'luna', '#8b5cf6'], [5, 5, 'lampo', '#ff7a2f']];
 const COL = ['#9b1c1c', '#3f7d20', '#4b5063', '#6d3fc4', '#e58f8f', '#1769e0', '#c9d3dc', '#a4b83a', '#d9c400', '#c2410c', '#0e7490', '#8a8f9c'];
@@ -115,6 +110,7 @@ for (let r = 0; r < 8; r++) for (let c = 0; c < 6; c++) {
   if (v < 0) s('path', { d: `M-5-4H${14 + n * 7 % 13}V0H-5ZM-5 4H${6 + n * 5 % 15}V7H-5Z`, opacity: .75 }, i);
   Z.push({ g, f, i, v, r, c, col });
 }
+acceso.append(Z.find(q => q.v === 3).g); /* l'app che si sposta passa sopra alle altre */
 const cornice = s('rect', { fill: 'none', stroke: '#fff', 'stroke-width': 3.5, rx: 8 }, acceso);
 /* avvisi e promozioni */
 const AVV = [[250, 66, 210, 62, '#ffd400', 'dono', 2.05], [366, 178, 190, 70, '#ff5fa2', 'stella', 2.45], [126, 190, 200, 64, '#ffffff', 'punti', 2.8], [262, 134, 236, 74, '#3ddc84', 'dono', 3.1]].map(([x, y, w, h, c, i, da]) => {
@@ -123,6 +119,10 @@ const AVV = [[250, 66, 210, 62, '#ffd400', 'dono', 2.05], [366, 178, 190, 70, '#
   s('path', { d: `M${-w / 2 + 66}-12H${w / 2 - 34}M${-w / 2 + 66} 4H${w / 2 - 60}`, stroke: '#14161f', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
   s('path', { d: `M${w / 2 - 19} ${-h / 2 + 9}l8 8m0-8l-8 8`, stroke: '#14161f', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g); return { g, x, y, da };
 });
+/* menu di un'app: si apre tenendo premuto OK */
+const menu = s('g', {}, acceso); s('rect', { x: 0, y: 0, width: 104, height: 88, rx: 9, fill: '#242b39', stroke: '#fff', 'stroke-opacity': .1 }, menu);
+const scelto = s('rect', { x: 4, width: 96, height: 20, rx: 6, fill: '#fff' }, menu);
+const voci = ['Apri', 'Sposta', 'Nascondi', 'Info app'].map((v, i) => { const e = s('text', { x: 12, y: 18 + i * 20, 'font-size': 12, 'font-weight': 500, 'font-family': 'Geist,system-ui,"PingFang SC","Noto Sans SC",sans-serif' }, menu); e.textContent = Clip.T(v); return e; });
 /* film: due carpe in uno stagno */
 const film = s('g', {}, dentro);
 const riqFilm = s('rect', { rx: 4 }, s('clipPath', { id: 'film' }, defs)); film.setAttribute('clip-path', `url(#b${n}-film)`);
@@ -138,9 +138,14 @@ const buio = s('path', { d: 'M-4-4H964V544H-4Z', fill: '#10152a' });
 
 /* ---- regia ---- */
 const VISTE = [[0, [480, 270, 1]], [1.45, [480, 270, 1]], [2, [298, 204, 1.72]], [3.5, [298, 204, 1.78]], [3.9, [742, 262, 2.25]], [4.65, [736, 266, 2.3]], [5.15, [480, 270, 1]], [7.4, [474, 266, 1.03]], [7.95, [298, 204, 1.76]], [11.35, [298, 204, 1.8]], [12.1, [480, 270, 1]], [14.4, [478, 270, 1.02]]];
-const SCELTE = [[8.75, 0], [9.35, 1], [9.95, 2], [10.55, 3]];
+const SCELTE = [[8.6, 0], [8.8, 1], [9, 2], [9.2, 3]];
+/* la nuova Home va più piano del resto: dai 8.4 secondi un secondo vero vale 0.75 della scena */
+const scena_ = t => t < 8.4 ? t : t < 12.4 ? 8.4 + (t - 8.4) * .75 : t - 1;
+/* posto di ogni app nella barra: la quarta passa davanti alle altre, un passo alla volta */
+const PASSI = [10.15, 10.37, 10.59], posto = (v, t) => { const p = PASSI.map(q => tra(t, q, q + .17)); return v === 3 ? 3 - p[0] - p[1] - p[2] : v < 3 ? v + p[2 - v] : v; };
 const spento = n => 5.75 + n * .055;
-function disegna(t) {
+function disegna(vero) {
+  const t = scena_(vero);
   const [cx, cy, z] = tappe(t, VISTE);
   cam.setAttribute('transform', `translate(480 270) scale(${z}) translate(${-cx} ${-cy})`);
   /* televisore acceso e riquadri */
@@ -148,17 +153,18 @@ function disegna(t) {
   acceso.setAttribute('opacity', su);
   lampo.setAttribute('opacity', t < .95 ? 0 : .7 * (1 - tra(t, .95, 1.4)));
   const scorri = tappe(t, [[1.7, 0], [2.3, 2], [2.6, 2], [3.1, 1], [3.5, 0]]);
-  const riordina = t => tra(t, 7.75, 8.5), nuovo = tra(t, 8.25, 8.75);
+  const riordina = t => tra(t, 7.75, 8.5), nuovo = tra(t, 8.1, 8.6), sposta = tra(t, 10.05, 10.15) * (1 - tra(t, 10.85, 10.97));
   let sel = -1, da = 0; for (const [q, i] of SCELTE) if (t >= q) { sel = i; da = q; }
-  let k4 = 4;
+  let k4 = 4; if (sel < 0) ombra.setAttribute('fill-opacity', 0);
   for (const q of Z) {
     let x = xC(q.c) + L / 2, y = yR(q.r) + A / 2 - scorri * 51, op = lim((y + 24) / 14), sc = 1;
     if (q.v >= 0) {
       const p = riordina(t - q.v * .05);
-      x = mix(x, xC(q.v) + L / 2, p); y = mix(y, 222, p) - Math.sin(p * Math.PI) * 16;
-      const att = sel === q.v ? molla((t - da) / .4) : 0;
-      sc = 1 + .1 * att; y -= 5 * att; if (sel >= 0 && sel !== q.v) op *= .72;
-      if (sel === q.v && t > 11.05) sc -= .08 * Math.sin(lim((t - 11.05) / .25) * Math.PI);
+      x = mix(x, 54.7 + 78.1 * posto(q.v, t), p); y = mix(y, 226.2, p) - Math.sin(p * Math.PI) * 16;
+      const att = sel === q.v ? molla((t - da) / .3) : 0;
+      sc = (1 - .06 * p) * (1 + .13 * att + (sel === q.v ? .07 : -.05) * sposta);
+      if (sel === q.v && t > 11) sc -= .08 * Math.sin(lim((t - 11) / .22) * Math.PI);
+      if (sel === q.v) metti(ombra, { x: x - L * sc / 2 - 1, y: y - A * sc / 2 + 4, width: L * sc + 2, height: A * sc + 1, 'fill-opacity': .34 * att });
     } else if (q.r >= 1 && q.r <= 5) {
       const o = tra(t, spento(k4), spento(k4) + .22); k4++;
       q.f.setAttribute('fill', tinta(q.col, '#10131d', o)); q.f.setAttribute('stroke', '#3a4055'); q.f.setAttribute('stroke-width', o * 1.5);
@@ -168,23 +174,21 @@ function disegna(t) {
   }
   /* selezione: salta qua e là, poi va dritta */
   const GIRO = [[1.35, 1, 1], [1.75, 3, 2], [2, 2, 3], [2.25, 5, 4], [2.5, 4, 4], [2.75, 1, 3], [3, 3, 2], [3.25, 0, 3]];
-  if (t < 5.6) { let g = GIRO[0]; for (const q of GIRO) if (t >= q[0]) g = q; metti(cornice, { x: xC(g[1]) - 4, y: yR(g[2]) - 4 - scorri * 51, width: L + 8, height: A + 8, opacity: 1 - tra(t, 5.2, 5.6) }); }
-  else { const w = sel < 0 ? 0 : molla((t - da) / .4), k = 1 + .1 * w; metti(cornice, { x: xC(Math.max(0, sel)) + L / 2 - L * k / 2 - 4, y: 222 - 5 * w - A * k / 2 - 4, width: L * k + 8, height: A * k + 8, opacity: sel < 0 ? 0 : 1 }); }
+  { let g = GIRO[0]; for (const q of GIRO) if (t >= q[0]) g = q; metti(cornice, { x: xC(g[1]) - 4, y: yR(g[2]) - 4 - scorri * 51, width: L + 8, height: A + 8, opacity: 1 - tra(t, 5.2, 5.6) }); }
   AVV.forEach((a, i) => { const e = molla((t - a.da) / .45), o = tra(t, spento(i) - .1, spento(i) + .15), k = t < a.da ? 0 : e * (1 - o); metti(a.g, { transform: `translate(${a.x} ${a.y}) scale(${Math.max(0, k)}) rotate(${[-2, 3, -3, 2][i]})`, opacity: k > .01 ? 1 : 0 }); });
-  /* nuova Home */
-  const colSel = tappeCol(t, [[8.4, '#1a2140'], [8.95, VIVI[0][3]], [9.35, VIVI[0][3]], [9.65, VIVI[1][3]], [9.95, VIVI[1][3]], [10.25, VIVI[2][3]], [10.55, VIVI[2][3]], [10.85, VIVI[3][3]]]);
-  nuova.setAttribute('opacity', nuovo); sfondo.setAttribute('opacity', nuovo * .8); sfondoTv.forEach(x => x.setAttribute('stop-color', colSel));
-  metti(fantasma, { d: SIMB[VIVI[Math.max(0, sel)][2]], transform: `translate(372 114) scale(${5.3 + (sel < 0 ? 0 : molla((t - da) / .5))})`, opacity: sel < 0 ? 0 : 1 });
-  titolo.setAttribute('transform', `translate(${sel < 0 ? 0 : -10 * (1 - tra(t, da, da + .3))} 0)`);
+  /* nuova Home: cielo, orologio, barra delle app e menu */
+  nuova.setAttribute('opacity', nuovo);
+  const ap4 = tra(t, 9.42, 9.55) * (1 - tra(t, 10, 10.08)), voce = t < 9.78 ? 0 : 1, km = .94 + .06 * ap4;
+  metti(menu, { transform: `translate(${255 - 8 * (1 - ap4)} ${192 - 88 * km}) scale(${km})`, opacity: ap4 }); scelto.setAttribute('y', 4 + voce * 20); voci.forEach((e, i) => e.setAttribute('fill', i === voce ? '#0a0d14' : '#fff'));
   /* film */
-  const ap = tra(t, 11.2, 11.75), fx = xC(3), fy = 201;
+  const ap = tra(t, 11.2, 11.75), fx = 54.7 - L / 2, fy = 226.2 - A / 2;
   metti(riqFilm, { x: mix(fx, 0, ap), y: mix(fy, 0, ap), width: mix(L, 500, ap), height: mix(A, 281, ap) }); film.setAttribute('opacity', tra(t, 11.2, 11.3));
   const m = t - 11.2;
   const nuota = (k, x, y, ang, f) => { k.g.setAttribute('transform', `translate(${x} ${y}) rotate(${ang + Math.sin(t * 5 + f) * 4}) scale(1.25)`); k.coda.setAttribute('transform', `translate(-40 0) rotate(${Math.sin(t * 7 + f) * 16}) translate(40 0)`); };
   nuota(k1, 90 + m * 82, 196 - m * 5 + Math.sin(t * 2) * 6, -4, 0); nuota(k2, 420 - m * 76, 88 - m * 3 + Math.sin(t * 1.7) * 6, 182, 2);
   cerchi.forEach((c, i) => { const p = (t * .45 + i * .37) % 1; metti(c, { rx: 10 + p * 60, ry: 6 + p * 38, opacity: (1 - p) * .6 }); });
   /* luce nella stanza */
-  const colLuce = t < 5 ? tappeCol(t, [[1, '#ffffff'], [1.5, '#9db4ff'], [2.6, '#ffd08a'], [3.7, '#ff9ccf'], [4.6, '#9fe0b4'], [5, '#9db4ff']]) : t < 8.4 ? tappeCol(t, [[5, '#9db4ff'], [7.4, '#5a6fb8']]) : tappeCol(t, [[8.4, '#5a6fb8'], [8.95, VIVI[0][3]], [10.6, VIVI[2][3]], [11.2, '#14b8a6'], [12, '#3fd6c8']]);
+  const colLuce = t < 5 ? tappeCol(t, [[1, '#ffffff'], [1.5, '#9db4ff'], [2.6, '#ffd08a'], [3.7, '#ff9ccf'], [4.6, '#9fe0b4'], [5, '#9db4ff']]) : t < 8.1 ? tappeCol(t, [[5, '#9db4ff'], [7.4, '#5a6fb8']]) : tappeCol(t, [[8.1, '#5a6fb8'], [8.7, '#e2915d'], [11.2, '#d98a6a'], [12, '#3fd6c8']]);
   luce.forEach(x => x.setAttribute('stop-color', colLuce)); bagliore.setAttribute('opacity', su * tappe(t, [[1, .7], [5.5, .6], [7.4, .28], [8.8, .5], [12, .62]]) * (1 + .04 * Math.sin(t * 3)));
   alone.setAttribute('opacity', 1 - .35 * tra(t, 11.6, 12.4));
   /* persona */
@@ -219,7 +223,7 @@ function disegna(t) {
   const conTel = t < 4.46 || t > 8.1; metti(telec, { transform: `translate(${b1.b[0] - 6} ${b1.b[1] - 5}) rotate(${tappe(t, [[.25, -8], [.75, 14], [11.9, 14], [12.7, 0]])})`, opacity: conTel ? 1 : 0 });
   archi.forEach((a, i) => { const p = (t - .82 - i * .09) / .42, r = 14 + i * 13, X = b1.b[0] - 44, Y = b1.b[1] - 16; metti(a, { d: `M${X - r * .8} ${Y + r * .45}A${r} ${r} 0 0 1 ${X - r * .55} ${Y - r * .85}`, opacity: p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0 }); });
   pacchi.forEach((q, i) => { const p = ((t - 5.6) * .95 + i / 7) % 1, a = [640, 318], c = [612, 220], b = [556, 214], u = 1 - p, vis = tra(t, 5.6, 5.8) * (1 - tra(t, 7.3, 7.5)); metti(q, { transform: `translate(${u * u * a[0] + 2 * u * p * c[0] + p * p * b[0]} ${u * u * a[1] + 2 * u * p * c[1] + p * p * b[1]}) scale(${.4 + .7 * Math.sin(p * Math.PI)})`, opacity: vis * Math.sin(p * Math.PI) }); });
-  buio.setAttribute('opacity', Math.max(1 - tra(t, 0, .3), tra(t, 14, 14.35)));
+  buio.setAttribute('opacity', Math.max(1 - tra(vero, 0, .3), tra(vero, 14.6, 14.95)));
 }
 
 return disegna;

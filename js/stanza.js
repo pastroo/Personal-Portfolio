@@ -123,14 +123,17 @@ if ($('stanza')) {
     const q = oggetto('tv', 1384, 428, 352, 224, 1.75), d = q.d, r = ritaglio('tv', 1392, 436, 336, 190, 3);
     riga(d, '#0b0e1a', 7, 'M1450 632L1436 660M1670 632L1684 660'); riq(d, '#0b0e1a', 1384, 428, 352, 206, 7);
     const v = s('g', { 'clip-path': r.url }, d); riq(v, '#161b30', 1392, 436, 336, 190); forma(v, '#fff', 'M1392 436H1480L1420 626H1392Z', { 'fill-opacity': .05 });
-    posti.tv = g(v); const casa = g(v); riq(casa, '#0d1230', 1392, 436, 336, 190); const fondo = riq(casa, '#1f45ff', 1392, 436, 336, 112), ore = posti.ora = testo(casa, '', 1706, 455, 11); posti.saluto = testo(casa, '', 1408, 455, 11, '#fff', { 'text-anchor': 'start' });
-    riq(casa, '#fff', 1408, 486, 92, 13, 3); riq(casa, '#fff', 1408, 506, 128, 5, 2, { 'fill-opacity': .6 }); riq(casa, '#fff', 1408, 520, 46, 15, 7.5); forma(casa, '#10152a', SIMB.play, { transform: 'translate(1431 527.5) scale(.45)' });
-    const COL = ['#e0483e', '#2f8bff', '#ff8a3d', '#23b26d', '#8a5cf5', '#e2a51f'], ICO = ['play', 'nube', 'stella', 'nota', 'luna', 'cuore'];
-    const app = COL.map((c, i) => { const e = g(casa); riq(e, c, -23, -15, 46, 30, 5); forma(e, '#fff', SIMB[ICO[i]], { transform: 'scale(.72)' }); return e; }), scelta = riq(casa, 'none', 0, 566, 52, 36, 7, { stroke: '#fff', 'stroke-width': 2.5 });
+    posti.tv = g(v); const casa = s('g', { transform: 'translate(1392 436) scale(.677)' }, v), home = posti.home = Clip.homeTv(s, o.defs, casa);
+    const COL = ['#e0483e', '#2f8bff', '#ff8a3d', '#14a08f', '#8a5cf5', '#e2a51f', '#2b3350', '#0f5c6b', '#d9573f', '#5b3cc4', '#33415f', '#1d7a4f', '#c9427f', '#1f5fd6', '#59627d', '#b98a12', '#26304a', '#9b2c2c'], ICO = ['play', 'nube', 'stella', 'nota', 'luna', 'cuore'];
+    const POS = COL.map((_, n) => [54.7 + n % 6 * 78.1, n < 6 ? 226.2 : 284 + (Math.floor(n / 6) - 1) * 49.5]);
+    const app = COL.map((c, n) => { const e = g(home.pagina); riq(e, c, -33.85, -19, 67.7, 38, 5.7, { stroke: '#fff', 'stroke-opacity': .14 }); forma(e, '#fff', SIMB[ICO[(n * 5 + Math.floor(n / 6)) % 6]]); return e; });
+    /* giro del telecomando: tutta la barra, poi giù nella griglia e ritorno */
+    const GIRO = [0, 1, 2, 3, 4, 5, 11, 10, 16, 15, 9, 3, 2, 1];
     const lampo = riq(v, '#fff', 1392, 530, 336, 2), led = cer(d, '#e0483e', 1560, 630, 1.8);
     q.passo = (t, a) => {
       const luce = tra(a, .35, .8); casa.setAttribute('opacity', luce); const l = tra(a, .02, .3); lampo.setAttribute('width', 336 * l); lampo.setAttribute('x', 1560 - 168 * l); lampo.setAttribute('height', 2 + 188 * tra(a, .2, .5)); lampo.setAttribute('y', 531 - (1 + 94 * tra(a, .2, .5))); lampo.setAttribute('opacity', a > .02 ? 1 - luce : 0); led.setAttribute('fill', a > .3 ? '#fff' : '#e0483e');
-      const p = t * .8, i = Math.floor(p) % 6, j = (i + 1) % 6, f = tra(p % 1, .65, 1), x = n => 1425 + n * 54; app.forEach((e, n) => tr(e, x(n), 584, n === (f > .5 ? j : i) ? 1.1 : .94)); scelta.setAttribute('x', x(i) + (x(j) - x(i)) * f - 26); fondo.setAttribute('fill', Clip.tinta(Clip.tinta('#0d1230', COL[i], .62), Clip.tinta('#0d1230', COL[j], .62), f));
+      const p = t * .8, i = GIRO[Math.floor(p) % 14], j = GIRO[(Math.floor(p) + 1) % 14], f = tra(p % 1, .72, 1), giu = (i > 5) + ((j > 5) - (i > 5)) * f;
+      home.giu(giu); app.forEach((e, n) => tr(e, ...POS[n], 1 + .13 * ((n === i) * (1 - f) + (n === j) * f)));
     };
   }
 

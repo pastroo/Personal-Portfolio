@@ -72,7 +72,7 @@ const stanzaViva = (o, palco, posti, ridisegna) => {
     const u = (vista - A) / (Z - A), v = ((vista - Z + 24) % 24) / (24 - Z + A); sole.setAttribute('cx', 344 + 282 * u); sole.setAttribute('cy', 368 - Math.sin(Math.PI * lim(u)) * 188); sole.setAttribute('fill', tinta('#ff8a4c', '#ffe08a', lim(Math.sin(Math.PI * lim(u)) * 2.2))); sole.setAttribute('visibility', u > -.02 && u < 1.02 ? 'visible' : 'hidden');
     luna.setAttribute('d', feste.attive().has('autunno') ? 'M0-13A13 13 0 1 1 0 13 13 13 0 1 1 0-13Z' : SIMB.luna); tr(luna, 360 + 250 * lim(v), 320 - Math.sin(Math.PI * lim(v)) * 138, 1.7); notte.setAttribute('opacity', buio);
     posti.alone.setAttribute('opacity', accesa ? .25 + .75 * buio : 0); sonno.style.display = dorme ? '' : 'none';
-    const hh = Math.floor(vista) % 24, mm = Math.floor(vista % 1 * 60 + .01); posti.ora.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; posti.saluto.textContent = hh < 5 || hh >= 18 ? due('Buonasera', 'Good evening') : hh < 13 ? due('Buongiorno', 'Good morning') : due('Buon pomeriggio', 'Good afternoon');
+    const hh = Math.floor(vista) % 24, mm = Math.floor(vista % 1 * 60 + .01); posti.home.ora.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`; posti.home.cielo(hh);
   };
   const passo = (tempo, dt, scelto) => {
     t = tempo; let d = h - vista; if (dt && Math.abs(d) > 12) d -= 24 * Math.sign(d); vista = calm.matches || Math.abs(d) < .01 ? h : (vista + d * Math.min(1, dt * 3.5) + 24) % 24;

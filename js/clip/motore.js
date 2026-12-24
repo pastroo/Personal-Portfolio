@@ -156,6 +156,31 @@ const CAPI = { maglione: 'M-14-30Q0-20 14-30L34-20 46 26 30 31 24 4V34H-24V4L-30
 const capo = (o, dentro, tipo, col, riga2) => { const g = o.g(dentro); o.forma(g, col, CAPI[tipo], { stroke: col, 'stroke-width': 4, 'stroke-linejoin': 'round' }); if (tipo === 'maglione') { o.riga(g, riga2 || '#fff', 4, 'M-22 2L-14-6-7 2 0-6 7 2 14-6 22 2', { 'stroke-opacity': .85 }); o.riga(g, '#000', 3, 'M-22 31H22', { 'stroke-opacity': .18 }); } if (tipo === 'giacca') o.riga(g, '#000', 3, 'M0-10V36', { 'stroke-opacity': .3 }); return g; };
 /* carpa vista dall'alto, testa a destra */
 const carpa = (o, dentro, c1, c2) => { const g = o.g(dentro), coda = o.forma(g, c1, 'M-40 0C-58-6-70-24-84-22-78-8-78 8-84 22-70 24-58 6-40 0Z', { 'fill-opacity': .75 }); o.forma(g, c1, 'M14-15C4-36-14-40-20-34-14-26-8-18-6-12ZM14 15C4 36-14 40-20 34-14 26-8 18-6 12Z', { 'fill-opacity': .75 }); o.forma(g, c1, 'M56 0C50-20 10-24-46 0 10 24 50 20 56 0Z'); o.forma(g, c2, 'M30-15C12-20-4-14-6-6 6 4 26 2 32-6ZM-14 9C-20 4-34 2-40 0-30 6-20 10-14 9Z'); o.forma(g, '#10131f', 'M43-9A2.600 2.600 0 1 1 42.900-9ZM43 9A2.600 2.600 0 1 1 42.900 9Z'); return { g, coda: a => coda.setAttribute('transform', `translate(-40 0) rotate(${a}) translate(40 0)`) }; };
+/* ---- Bravia Home, la schermata del televisore: 500 x 281, con le misure del launcher vero (1920 x 1080). Serve alla clip e alla stanza ---- */
+const CIELI = {
+  mattina: [['#334e6f', '#4a617d', '#5f7388', '#7f8891', '#a79d94', '#bea894', '#c5ab94'], '#f0d9c6', .4], giorno: [['#183e71', '#234b7c', '#305988', '#446d97', '#7492af', '#88a1b8', '#8ea6bb'], '#e6eef6', .5],
+  sera: [['#202146', '#372d54', '#503a62', '#7b4f64', '#bc7260', '#e2915d', '#e9985c'], '#a0567a', .45], notte: [['#090e1d', '#0c1326', '#131c33', '#18233e', '#293552', '#3c4969', '#435070'], '#6d7ca8', .3]
+};
+const fascia = h => h >= 6 && h < 11 ? 'mattina' : h >= 11 && h < 17 ? 'giorno' : h >= 17 && h < 21 ? 'sera' : 'notte';
+const homeTv = (s, defs, dentro) => {
+  const n = ++conto, tutto = s('g', {}, dentro), passi = s('linearGradient', { id: `cielotv${n}`, x1: 0, y1: 0, x2: 0, y2: 1 }, defs), velo = s('radialGradient', { id: `nubitv${n}` }, defs);
+  const st = Array.from({ length: 7 }, (_, i) => s('stop', { offset: i / 6 }, passi)), nubi = [1, .55, 0].map((o, i) => s('stop', { offset: i / 2, 'stop-opacity': o }, velo));
+  s('path', { d: 'M0 0H500V281H0Z', fill: `url(#cielotv${n})` }, tutto);
+  const strato = s('g', {}, tutto); for (const [cx, cy, rx, ry] of [[70, 92, 120, 9], [150, 101, 90, 7], [395, 66, 130, 8], [455, 76, 80, 6], [300, 128, 150, 10], [90, 158, 130, 11], [215, 168, 110, 8], [430, 150, 120, 10], [340, 184, 140, 9]]) s('ellipse', { cx, cy, rx, ry, fill: `url(#nubitv${n})` }, strato);
+  const ombra = s('path', { d: 'M0 0H500V281H0Z', fill: '#04060a', opacity: 0 }, tutto), pagina = s('g', {}, tutto), testata = s('g', {}, pagina);
+  const scritta = (y, d, peso) => s('text', { x: 20, y, 'font-size': d, 'font-weight': peso, fill: '#fff', 'font-family': 'Geist,system-ui,"PingFang SC","Noto Sans SC",sans-serif' }, testata);
+  const ora = scritta(50, 41, 400), data = scritta(71, 13, 500); ora.setAttribute('letter-spacing', '-1.2'); data.setAttribute('fill-opacity', .88);
+  for (const [i, x] of [420, 446, 472].entries()) {
+    s('circle', { cx: x, cy: 28, r: 11, fill: '#fff', 'fill-opacity': .16 }, testata); const e = s('g', { transform: `translate(${x - 6.6} 21.400) scale(.55)`, fill: '#fff', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, testata);
+    if (!i) { s('rect', { x: 2, y: 3.4, width: 20, height: 14, rx: 3, 'fill-opacity': .3 }, e); s('path', { d: 'M5.600 10.400H15M11.400 6.800L15 10.400 11.400 14M8 20.600H16', fill: 'none', stroke: '#fff', 'stroke-width': 2 }, e); }
+    if (i === 1) { s('path', { d: 'M12 19.800L1.100 8.900A15.400 15.400 0 0 1 22.900 8.900Z', 'fill-opacity': .3 }, e); s('path', { d: 'M12 19.800L4.600 12.400A10.400 10.400 0 0 1 19.400 12.400Z' }, e); }
+    if (i === 2) { s('path', { d: Array.from({ length: 80 }, (_, j) => { const a = Math.PI * j / 40, r = 9.5 + 1.15 * Math.tanh(2.4 * Math.cos(8 * a)); return `${j ? 'L' : 'M'}${(12 + r * Math.sin(a)).toFixed(2)} ${(12 - r * Math.cos(a)).toFixed(2)}`; }).join('') + 'Z', 'fill-opacity': .3 }, e); s('circle', { cx: 12, cy: 12, r: 4, fill: 'none', stroke: '#fff', 'stroke-width': 2.4 }, e); }
+  }
+  s('rect', { x: 11.5, y: 198, width: 477, height: 56.8, rx: 13.5, fill: '#fff', 'fill-opacity': .17, stroke: '#fff', 'stroke-opacity': .14 }, pagina);
+  const lingua = document.documentElement.lang; data.textContent = new Date().toLocaleDateString(lingua === 'en' ? 'en-GB' : lingua || 'it', { weekday: 'long', day: 'numeric', month: 'long' });
+  /* cielo(ore): il cielo di quell'ora. giu: 0 sulla barra delle app, 1 nella griglia */
+  return { tutto, pagina, ora, data, cielo: h => { const [c, nube, op] = CIELI[fascia(h)]; st.forEach((e, i) => e.setAttribute('stop-color', c[i])); nubi.forEach(e => e.setAttribute('stop-color', nube)); strato.setAttribute('opacity', op); }, giu: k => { pagina.setAttribute('transform', `translate(0 ${-184.3 * k})`); ombra.setAttribute('opacity', .62 * k); testata.setAttribute('opacity', 1 - k); } };
+};
 addEventListener('DOMContentLoaded', () => { for (const f of document.querySelectorAll('figure[data-clip]')) avvia(f, f.dataset.clip); });
-return { T, largo, carpa, cammina, capo, scene, avvia, penna, persona, mezzoBusto, postazione, finestra, cursore, vetrata, buio, parla, SIMB, metti, lim, tra, fra, molla, mix, tappe, tinta, tappeCol, arcobaleno, arto, caso };
+return { T, largo, carpa, cammina, capo, scene, avvia, penna, persona, mezzoBusto, postazione, finestra, cursore, vetrata, buio, parla, SIMB, metti, lim, tra, fra, molla, mix, tappe, tinta, tappeCol, arcobaleno, arto, caso, homeTv };
 })();
